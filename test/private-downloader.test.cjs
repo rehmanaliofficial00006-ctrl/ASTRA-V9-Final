@@ -17,7 +17,7 @@ test('arguments disable config, cookies, playlists, retries; enforce size and si
   const args=buildArgs(xv,'/tmp/test')
   for(const a of ['--ignore-config','--no-cookies','--no-cookies-from-browser','--no-playlist','--max-filesize','--max-downloads'])assert.ok(args.includes(a))
   assert.equal(args.at(-2),'--');assert.equal(args.at(-1),xv)
-  assert.equal(MAX_BYTES,300_000_000)
+  assert.equal(MAX_BYTES,600_000_000)
   assert.equal(args[args.indexOf('--max-filesize')+1],String(MAX_BYTES))
   for(const a of ['--cookies','--cookies-from-browser','--proxy','--username','--password','--geo-bypass','--allow-unplayable-formats'])assert.ok(!args.includes(a))
   process.env.KYZZ_API_KEY='TEST-KEY'

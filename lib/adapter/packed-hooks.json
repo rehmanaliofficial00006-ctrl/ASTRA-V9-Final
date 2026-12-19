@@ -1,0 +1,79 @@
+{
+  "ai/characterai": [
+    "caiAnswerHandler",
+    "caiChatHandler"
+  ],
+  "fun/confess": [
+    "replyHandler"
+  ],
+  "fun/sulap": [
+    "replyHandler"
+  ],
+  "fun/tembak": [
+    "answerHandler"
+  ],
+  "game/dungeon": [
+    "dungeonAnswerHandler"
+  ],
+  "game/kyubigame": [
+    "kyubigameAnswerHandler"
+  ],
+  "group/anticustom": [
+    "replyHandler"
+  ],
+  "group/antidocument": [
+    "checkAntidocument"
+  ],
+  "group/antimedia": [
+    "checkAntimedia"
+  ],
+  "group/antisticker": [
+    "checkAntisticker"
+  ],
+  "group/automedia": [
+    "autoMediaHandler"
+  ],
+  "group/autosticker": [
+    "autoStickerHandler"
+  ],
+  "group/mute": [
+    "isMuted"
+  ],
+  "group/mutegc": [
+    "isMutegc"
+  ],
+  "group/mutemember": [
+    "isMutedMember"
+  ],
+  "group/slowmode": [
+    "checkSlowmode"
+  ],
+  "owner/ganti-asset": [
+    "gantiAssetAnswerHandler"
+  ],
+  "owner/srt": [
+    "srtAnswerHandler"
+  ],
+  "search/comparation": [
+    "comparationAnswerHandler"
+  ],
+  "search/resep": [
+    "resepAnswerHandler"
+  ],
+  "sticker/stickerly": [
+    "stickerlyAnswerHandler"
+  ],
+  "tools/dafont": [
+    "dafontAnswerHandler",
+    "clearSession"
+  ],
+  "group/anticulik": [
+    "handleAntiCulik"
+  ],
+  "group/notifgantitag": [
+    "handleLabelChange"
+  ],
+  "owner/autojoingc": [
+    "autoJoinDetector"
+  ]
+}

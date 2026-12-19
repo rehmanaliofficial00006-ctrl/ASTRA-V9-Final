@@ -1,0 +1,2 @@
+'use strict'
+module.exports = require('../../lib/astra-ai-command')({name: "astratranslate", desc: "AI translation into a selected language", usage: ".astratranslate <language>|<text>", example: ".astratranslate Urdu|Good morning", format: x => { const i=x.indexOf("|"); const lang=x.slice(0,i).trim(); const t=x.slice(i+1).trim(); if(i<1 || !t || !/^[\p{L} \-]{2,50}$/u.test(lang)) throw Error(); return "Translate the following text into "+lang+". Return the translation only. Text: "+t }})

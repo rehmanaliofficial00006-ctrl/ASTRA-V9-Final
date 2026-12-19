@@ -1,0 +1,49 @@
+previous_specifier	sites	previous_callers	resolution
+@roamhq/wrtc	1	lib/elysia/plugins/owner/callmp3.js	Declared WebRTC and checked its native export. Live calls also need a compatible Baileys call API.
+node-html-to-image	1	lib/elysia/plugins/tools/storyedit.js	Rendered the existing story template through lib/browser.mjs. Escaped user text.
+../plugins/sticker/sticker2.js	1	lib/elysia/src/handler.js	Retired the unused sticker session reader. Current sticker processing uses lib/audiosticker2.js.
+../plugins/group/giveaway.js	3	lib/elysia/src/handler.js, lib/ext/src/connection.e7.js, lib/ext/src/handler.e7.js	Removed old session and timer lookups. The current group giveaway draws winners immediately.
+../plugins/group/topchat.js	2	lib/elysia/src/handler.js, lib/ext/src/handler.e7.js	Connected chat counts to lib/activity.js.
+../plugins/group/antispam.js	2	lib/elysia/src/handler.js, lib/ext/src/handler.e7.js	Connected flood detection to lib/antispam.js and the active group settings.
+../plugins/owner/autojoingc.js	2	lib/elysia/src/handler.js, lib/ext/src/handler.e7.js	Used the registered owner/autojoingc callback, which checks the existing opt-in.
+../plugins/group/antibot.js	2	lib/elysia/src/handler.js, lib/ext/src/handler.e7.js	Applied the current admin-bot setting from lib/groups.js.
+../plugins/group/afk.js	2	lib/elysia/src/handler.js, lib/ext/src/handler.e7.js	Connected to the AFK state and message handler in lib/guard.js.
+../plugins/ai/gemini.js	1	lib/elysia/src/handler.js	Removed a lookup for a nonexistent reply export. The Gemini command stays registered.
+protobufjs/minimal.js	1	lib/elysia/src/lib/core/audio-sticker-proto.js	Declared protobufjs and checked its minimal Reader.
+@gradio/client	1	lib/elysia/src/lib/features/auralys-poster.cjs	Declared the Gradio client and verified Client.connect.
+puppeteer	6	lib/elysia/src/lib/system/media-scraper.js, lib/kernel/lib/services/scraper.js, lib/kernel/plugins/ai/dola.js, lib/kernel/plugins/tools/bypass.js, lib/kernel/plugins/tools/radarmbg.js, lib/kernel/plugins/tools/recordweb.js	Consolidated six browser callers on lib/browser.mjs and puppeteer-core.
+../plugins/owner/autosholat	1	lib/ext/src/connection.js	Used initSholatScheduler in the existing scheduler module.
+../plugins/group/giveaway	1	lib/ext/src/connection.js	Removed the unused timer lookup for immediate group giveaways.
+@itsliaaa/starcore	1	lib/ext/src/connection.js	Removed an unused import whose only call was commented out. extendSocket already runs.
+../plugins/group/antiflood.js	1	lib/ext/src/handler.e7.js	Merged flood handling with antispam to avoid counting a message twice.
+../plugins/premium/confess.js	1	lib/ext/src/handler.e7.js	Used the registered fun/confess reply callback.
+../plugins/tools/amprem2.js	1	lib/ext/src/handler.e7.js	Removed the legacy reply listener. The current plugin uses the explicit ampverify command.
+../plugins/premium/amprem.js	1	lib/ext/src/handler.e7.js	Used the Elysia Premium reply handler for active sessions.
+../plugins/e7/pushkontak/pushkontak.js	1	lib/ext/src/handler.e7.js	Removed an unused answer callback. The registered pushkontak command has no such export.
+../plugins/game/family100.js	1	lib/ext/src/handler.e7.js	Connected family game replies to lib/adapter/quiz.js and removed a duplicate nonfunctional hook.
+../plugins/store/done.js	1	lib/ext/src/handler.e7.js	Retired the callback for an absent store pack. Bare done messages do not approve transactions.
+../plugins/group/autosambutowner	2	lib/ext/src/handler.js, lib/ext/src/handler.js	Used the existing owner greeting hook on owner messages. Normal joins keep the welcome handler.
+../plugins/tools/lapor	1	lib/ext/src/handler.js	Removed the absent forwarding callback. The lapor alias continues to use the report command.
+../plugins/e1/download/komikindo.js	1	lib/ext/src/handler.js	Removed a stale listener for a comic pack absent from this release.
+../plugins/owner/backupsc	1	lib/ext/src/handler.js	Removed a confirmation lookup for an absent callback. No new file access is granted.
+../plugins/owner/getfile	1	lib/ext/src/handler.js	Removed an orphan file access confirmation lookup.
+../plugins/owner/addplugin	1	lib/ext/src/handler.js	Removed an orphan plugin installation confirmation lookup.
+../plugins/store/done	1	lib/ext/src/handler.js	Removed a stale store transaction listener. Pending orders are not marked complete.
+../plugins/group/antibot	1	lib/ext/src/handler.js	Applied the current admin-bot setting from lib/groups.js.
+../plugins/group/topchat	1	lib/ext/src/handler.js	Shared the primary activity counter.
+../plugins/group/totalchat	1	lib/ext/src/handler.js	Merged the fallback chain into the shared activity counter.
+../plugins/group/antidana	1	lib/ext/src/handler.js	Used the existing anti-phishing handler for enabled groups. Its configured mode still applies.
+../plugins/group/antispam	1	lib/ext/src/handler.js	Used the shared antispam handler.
+../plugins/group/warn	1	lib/ext/src/handler.js	Read the legacy ignoredUsers flag when explicitly set. Existing moderation handlers remain in place.
+../plugins/group/gakpeduli	1	lib/ext/src/handler.js	Read the explicit legacy group ignore flag directly.
+../plugins/group/afk	1	lib/ext/src/handler.js	Used the main guard module for AFK.
+../plugins/e1/group/cidukdelmsg.js	1	lib/ext/src/handler.js	Removed duplicate missing delete callbacks. Existing anti-remove caching and update handling remain.
+better-sqlite3	1	lib/ext/src/lib/haimiya-sqlite-store.js	Used node:sqlite with explicit transactions. Verified rollback and reopening.
+abot-scraper	1	lib/ext/src/scraper/remini2.js	Declared abot-scraper and checked both Remini methods.
+../../handler.js	2	lib/kernel/lib/platform/wa.js, lib/kernel/plugins/ai/bota.js	Routed secondary and synthetic messages through the main upsert handler.
+puppeteer-extra-plugin-stealth	1	lib/kernel/plugins/ai/dola.js	Removed the optional stealth layer. Browser requests use standard Puppeteer.
+puppeteer-extra	1	lib/kernel/plugins/ai/dola.js	Removed the duplicate browser wrapper.
+../store/acc.js	1	lib/kernel/plugins/group/accreq.js	Kept join requests separate from store invoice IDs. Invalid input gets group usage help.
+puppeteer-screen-recorder	1	lib/kernel/plugins/tools/recordweb.js	Used native Puppeteer MP4 recording with FFmpeg and cleanup in finally.
+@sparticuz/chromium	1	plugins/tools/claudeshare.js	Declared the Linux Chromium provider and centralized executable resolution.
+puppeteer-core	1	plugins/tools/claudeshare.js	Declared puppeteer-core and shared the browser launcher.

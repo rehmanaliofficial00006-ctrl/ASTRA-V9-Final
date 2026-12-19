@@ -1,0 +1,44 @@
+{
+  "audio": "audio.mp3",
+  "words": "words.json",
+  "filename": "song.ts",
+  "func": "main",
+  "lines": [
+    {
+      "lyric": "Masih saja ku teringat",
+      "code": "masih.saja(ku_teringat);",
+      "popup": "menunggumu"
+    },
+    {
+      "lyric": "Kau kan menungguku",
+      "code": "await kau.kan(menungguku);",
+      "decorations": [
+        { "kind": "hilite", "word": "menungguku" }
+      ]
+    },
+    {
+      "lyric": "Di saat ku tak bersamamu",
+      "code": "if (ku.tak_bersama(mu)) {",
+      "popup": "menunggu"
+    },
+    {
+      "lyric": "Kau slalu ada di hati",
+      "code": "  hati.add('kau_slalu');",
+      "decorations": [
+        { "kind": "squiggle", "word": "slalu" }
+      ]
+    },
+    {
+      "lyric": "Tak pernah ku ragukan",
+      "code": "return !ragu(ku, kau);"
+    },
+    {
+      "lyric": "Cinta ini abadi",
+      "code": "const abadi = await cinta(kau, ku);"
+    },
+    {
+      "lyric": "Selamanya kau dan aku",
+      "code": "}"
+    }
+  ]
+}

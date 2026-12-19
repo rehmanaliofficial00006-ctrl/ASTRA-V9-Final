@@ -1,0 +1,486 @@
+{
+  "ai/ai-models.js": {},
+  "ai/aicover.js": {
+    "listcover": "covermodels"
+  },
+  "ai/hm-ai-termai-audio.js": {
+    "termaicover": "voicecover"
+  },
+  "ai/hm-ai-termai-image.js": {
+    "biruin": "birukan",
+    "gelapin": "gelapkan",
+    "hijauin": "hijaukan",
+    "irengin": "hitamkan",
+    "irengkan": "hitamkan",
+    "jadibiru": "birukan",
+    "kuningin": "kuningkan",
+    "merahin": "merahkan",
+    "orenin": "orenkan",
+    "putihin": "putihkan",
+    "unguin": "ungukan"
+  },
+  "ai/termai-chat.js": {},
+  "ai/termai-filters.js": {
+    "imglarger": "enlarge"
+  },
+  "ai/termai-image.js": {
+    "backgroundpantai": "pantai",
+    "bimg2img": "bingedit",
+    "bingcreate": "bingimg",
+    "clayfilter": "clay",
+    "clayfilters": "clay",
+    "cyborg": "cyberpunk",
+    "dipantai": "pantai",
+    "goldkan": "emaskan",
+    "hulkkan": "hulk",
+    "img2bing": "bingedit",
+    "jadi-zombie": "tozombie",
+    "jadifigur": "tofigur",
+    "jadihulk": "hulk",
+    "jadipantai": "pantai",
+    "manusiaemas": "emaskan",
+    "manusiasilver": "silverkan",
+    "navikan": "avatar",
+    "robotkan": "cyberpunk",
+    "silverin": "silverkan",
+    "toclay": "clay",
+    "zombiefy": "tozombie"
+  },
+  "channel/chaction.js": {},
+  "channel/chmanage.js": {
+    "buatch": "chcreate"
+  },
+  "downloader/mediadl.js": {
+    "alldl": "mediadl",
+    "mdl": "mediadl",
+    "universaldl": "mediadl"
+  },
+  "downloader/playncs.js": {
+    "ncsplay": "playncs"
+  },
+  "fun/ely-banmenfess.js": {},
+  "fun/ely-menfessku.js": {},
+  "fun/fun-cap.js": {},
+  "fun/gambarlucu.js": {
+    "anjingacak": "anjing",
+    "dog": "anjing",
+    "kucingacak": "kucing",
+    "memeacak": "meme",
+    "poke": "pokemon",
+    "pokedex": "pokemon"
+  },
+  "fun/hilo.js": {},
+  "fun/icebreaker.js": {},
+  "fun/roast-x.js": {},
+  "fun/textstyle.js": {},
+  "fun/trivia.js": {},
+  "fun/umurhewan.js": {},
+  "fun/werewolf.js": {
+    "ww": "werewolf",
+    "wwhelp": "werewolfhelp"
+  },
+  "fun/wordscramble.js": {
+    "wordscramble": "scramble"
+  },
+  "game/gachapet.js": {
+    "petgacha": "gachapet"
+  },
+  "game/gamingname.js": {},
+  "game/hm-game-game-session.js": {},
+  "game/hm-game-mafia.js": {},
+  "game/hm-game-othello.js": {},
+  "game/hm-game-tictactoe-plugin.js": {
+    "tttcleanup": "tttclean",
+    "tttmove": "tttplay",
+    "tttstatus": "tttboard",
+    "tttsurrender": "tttresign"
+  },
+  "game/hm-game-undercover.js": {},
+  "game/hm-game-uno.js": {
+    "unobuat": "unocreate"
+  },
+  "game/mlbb.js": {},
+  "game/roomcard.js": {},
+  "group/accreq.js": {
+    "accjoin": "accreq",
+    "tolakjoin": "tolakreq"
+  },
+  "group/gcsetting.js": {},
+  "group/giveaway-x.js": {},
+  "group/group-addlist.js": {},
+  "group/group-jadwalbukatutup.js": {},
+  "group/group-manage.js": {},
+  "group/groupinfo.js": {},
+  "group/grouppower.js": {},
+  "group/guard.js": {},
+  "group/guardtools.js": {},
+  "group/hapusabsen.js": {
+    "delabsen": "hapusabsen",
+    "deleteabsen": "hapusabsen",
+    "resetabsen": "hapusabsen",
+    "tutupabsen": "closeabsen"
+  },
+  "group/hm-group-warn.js": {},
+  "group/intro-x.js": {},
+  "group/kickinaktif.js": {},
+  "group/listgc.js": {},
+  "group/poll.js": {},
+  "group/security.js": {},
+  "group/tema.js": {},
+  "group/unmutemember.js": {
+    "unbisukanmember": "unmutemember",
+    "unmutmember": "unmutemember",
+    "unsilentmember": "unmutemember"
+  },
+  "group/unwarn.js": {},
+  "image/menumedia.js": {
+    "mediamenu": "menumedia"
+  },
+  "info/daftar.js": {
+    "daftar": "register",
+    "reg": "register",
+    "verify": "register"
+  },
+  "info/gbbot.js": {
+    "botgb": "gbbot",
+    "gcbot": "gbbot",
+    "grupbot": "gbbot",
+    "officialgb": "gbbot"
+  },
+  "info/hargabot.js": {},
+  "info/system.js": {},
+  "info/topcmd.js": {},
+  "info/waotp.js": {
+    "confirmotp": "verifyotp",
+    "enterotp": "verifyotp",
+    "reqotp": "getotp",
+    "sendotp": "getotp"
+  },
+  "islam/ayat_hadith.js": {},
+  "islam/islami.js": {
+    "niatsholat": "niatshalat"
+  },
+  "islam/namazpk.js": {},
+  "maker/hm-ephoto-brat.js": {},
+  "maker/maker-hitamkan.js": {},
+  "movies/movie.js": {
+    "dlmovie": "moviedl",
+    "newmovies": "latestmovies"
+  },
+  "owner/abdulapi-admin.js": {},
+  "owner/addpartner.js": {},
+  "owner/akses.js": {
+    "addaccess": "addakses",
+    "delaccess": "delakses",
+    "listaccess": "listakses"
+  },
+  "owner/aoextra.js": {},
+  "owner/autogreet2.js": {
+    "greetsiang": "autosiang",
+    "greetsore": "autosore"
+  },
+  "owner/autogreetvid.js": {},
+  "owner/autoreply.js": {},
+  "owner/badge.js": {},
+  "owner/ban-x.js": {},
+  "owner/ban.js": {},
+  "owner/bcgc.js": {
+    "bcgroup": "bcgc",
+    "broadcastgc": "bcgc",
+    "jedabcgc": "delaybcgc",
+    "setjedabcgc": "delaybcgc",
+    "stopbroadcastgc": "stopbcgc"
+  },
+  "owner/blacklistgc.js": {
+    "blgc": "blacklistgc",
+    "listblgc": "listblacklistgc",
+    "unblgc": "unblacklistgc"
+  },
+  "owner/blockallmember.js": {
+    "blockallmember": "blockall",
+    "unblockallmember": "unblockall"
+  },
+  "owner/botcustom.js": {
+    "brandinfo": "botbranding",
+    "renameowner": "ownername",
+    "setbio": "botbio",
+    "setnamabot": "botname",
+    "setnamebot": "botname",
+    "setownername": "ownername",
+    "setpp": "botdp",
+    "setppbot": "botdp",
+    "setstatus": "botbio"
+  },
+  "owner/channel-tools.js": {},
+  "owner/consolelog.js": {
+    "ceklog": "consolelog",
+    "clog": "consolelog",
+    "logconsole": "consolelog"
+  },
+  "owner/ely-blacklistjpm.js": {
+    "bljpm": "blacklistjpm",
+    "jpmbl": "blacklistjpm",
+    "jpmblacklist": "blacklistjpm"
+  },
+  "owner/ely-blautojpm.js": {
+    "autojpmbl": "blautojpm",
+    "blacklistautojpm": "blautojpm"
+  },
+  "owner/eval.js": {
+    "q": "ambilq"
+  },
+  "owner/groupreact.js": {},
+  "owner/healthcheck.js": {
+    "cekhealth": "healthcheck",
+    "hc": "healthcheck"
+  },
+  "owner/hm-owner-bangc.js": {},
+  "owner/hm-owner-ekonomi.js": {},
+  "owner/hm-owner-installdeps.js": {},
+  "owner/hm-owner-reactsticker.js": {},
+  "owner/mute.js": {},
+  "owner/onlyadmin.js": {},
+  "owner/otp.js": {},
+  "owner/owner-extra.js": {},
+  "owner/pairverify.js": {},
+  "owner/payapprove.js": {},
+  "owner/plugin.js": {},
+  "owner/prefix-haimiya.js": {},
+  "owner/prefix.js": {},
+  "owner/premmanage.js": {
+    "addp": "addprem",
+    "addpremium": "addprem",
+    "cabutprem": "delprem",
+    "delp": "delprem",
+    "delpremium": "delprem",
+    "delpremuser": "delprem",
+    "listpremium": "listprem",
+    "tambahprem": "addprem"
+  },
+  "owner/send.js": {},
+  "owner/servers.js": {
+    "listservers": "servers"
+  },
+  "owner/setkoin.js": {
+    "setcoin": "setkoin",
+    "setxp": "setexp"
+  },
+  "owner/setmedia.js": {},
+  "owner/setsaran.js": {},
+  "owner/snippet.js": {
+    "codelist": "listcode",
+    "delsnippet": "delcode",
+    "savecode": "addcode"
+  },
+  "owner/stikerbalas.js": {},
+  "owner/swch.js": {},
+  "owner/swgc.js": {
+    "groupstory": "swgc",
+    "groupstoryall": "swgcall",
+    "statusgrup": "swgc",
+    "statusgrupv2": "swgcv2",
+    "statusgrupv2all": "swgcv2all",
+    "statusgrupv3all": "swgcv3all",
+    "swgcbc": "swgcall",
+    "swgroup": "swgc",
+    "toswgc": "swgc",
+    "upswgcall": "swgcall"
+  },
+  "owner/sysops.js": {
+    "dbbackup": "backupdb",
+    "reboot": "restart",
+    "restartbot": "restart",
+    "rst": "restart"
+  },
+  "owner/whitelistgc.js": {
+    "listwlgc": "listwhitelistgc",
+    "unwlgc": "unwhitelistgc",
+    "wlgc": "whitelistgc"
+  },
+  "premium/am-prem2.js": {
+    "ampverify": "ampremverify2"
+  },
+  "premium/ely-amprem.js": {},
+  "premium/pairhub.js": {
+    "botconnect": "pair",
+    "connectqr": "pairqr",
+    "connectwa": "pair",
+    "disconnectwa": "unpair",
+    "pairstatus": "mybot",
+    "pairwa": "pair",
+    "stopconnect": "unpair"
+  },
+  "premium/promocode.js": {
+    "newcode": "createcode"
+  },
+  "profil/cekpremgc.js": {
+    "cekgcprem": "cekpremgc",
+    "cekpremiumgc": "cekpremgc",
+    "statuspremgc": "cekpremgc"
+  },
+  "rpg/cafe.js": {},
+  "rpg/couple-level.js": {},
+  "rpg/couple-tabungan.js": {},
+  "rpg/ely-petadunia.js": {
+    "peta": "petadunia"
+  },
+  "rpg/extra.js": {
+    "gelar": "title",
+    "prestasi": "achieve",
+    "titles": "title"
+  },
+  "rpg/hidup.js": {
+    "kondisi": "hidup",
+    "vital": "hidup"
+  },
+  "rpg/hm-economy-bank.js": {},
+  "rpg/hm-economy-klaim.js": {},
+  "rpg/jadian2.js": {},
+  "rpg/menara.js": {
+    "naiklantai": "climb",
+    "tower": "menara",
+    "towertop": "menaratop"
+  },
+  "rpg/rpg-buah.js": {
+    "fruit": "buah",
+    "listfruits": "listfruit"
+  },
+  "rpg/rpg-endorse.js": {},
+  "rpg/rpg-market.js": {
+    "rpg-market": "pasar"
+  },
+  "rpg/saham.js": {},
+  "search/alma.js": {
+    "briefing": "hariini",
+    "harini": "hariini",
+    "today": "hariini"
+  },
+  "search/bilal.js": {
+    "jadwalsalat": "bilal",
+    "jadwalsholat": "bilal",
+    "qibla": "kiblat",
+    "salat": "bilal",
+    "shalat": "bilal",
+    "sholat": "bilal",
+    "waktusalat": "bilal"
+  },
+  "search/chrona.js": {
+    "date": "tanggal"
+  },
+  "search/gdleaderboard.js": {},
+  "search/quran.js": {
+    "alquran": "quran"
+  },
+  "search/scrapekit.js": {
+    "bacaweb": "artikel",
+    "og": "linkpreview",
+    "preview": "linkpreview",
+    "readweb": "artikel",
+    "trend": "gtrends",
+    "trending": "gtrends"
+  },
+  "stalker/gddaily.js": {
+    "dailygd": "gddaily",
+    "weeklygd": "gdweekly"
+  },
+  "sticker/brat.js": {
+    "bratimg": "brat",
+    "brattext": "brat"
+  },
+  "sticker/bratextra.js": {},
+  "sticker/bratvid.js": {
+    "bratanim": "bratvid",
+    "bratsticker": "bratvid",
+    "bratv3": "bratvid3",
+    "bratvideo": "bratvid",
+    "bratvidv2": "bratvid2",
+    "sbrat3": "bratvid3",
+    "sbratvid3": "bratvid3",
+    "teksv2": "bratvid2",
+    "teksvid": "bratvid",
+    "teksvid2": "bratvid2",
+    "teksvideo": "bratvid"
+  },
+  "sticker/stickpack.js": {
+    "addtspk": "addpack",
+    "deltspk": "delpack",
+    "tspk": "pack"
+  },
+  "tools/acak.js": {
+    "random": "acak"
+  },
+  "tools/ai-petimg.js": {},
+  "tools/bisnis.js": {},
+  "tools/codepromt.js": {},
+  "tools/ely-zipfile.js": {
+    "zipfile": "zip"
+  },
+  "tools/encoders.js": {},
+  "tools/fxrate.js": {},
+  "tools/generator.js": {},
+  "tools/gh.js": {},
+  "tools/hm-tools-nexadev.js": {
+    "iqc-dark": "iqcdark"
+  },
+  "tools/ipk-x.js": {},
+  "tools/jsonfmt.js": {
+    "jsonfmt": "json"
+  },
+  "tools/kerja.js": {},
+  "tools/kesehatan.js": {},
+  "tools/keuangan2.js": {},
+  "tools/mathkit-x.js": {},
+  "tools/mathkit.js": {},
+  "tools/mathkit2.js": {},
+  "tools/multiscript.js": {},
+  "tools/negara.js": {},
+  "tools/notifberita.js": {},
+  "tools/passcheck.js": {},
+  "tools/pdftools.js": {},
+  "tools/pomodoro.js": {
+    "fokus": "pomodoro",
+    "pomo": "pomodoro"
+  },
+  "tools/pooltools.js": {},
+  "tools/qrpro.js": {},
+  "tools/quicknotes.js": {},
+  "tools/rep.js": {
+    "cekrep": "rep",
+    "reputasi": "rep"
+  },
+  "tools/sehat.js": {},
+  "tools/siminfo.js": {
+    "cnicdata": "cnicinfo",
+    "numinfo": "siminfo",
+    "paksim": "siminfo",
+    "simdata": "siminfo"
+  },
+  "tools/simpan.js": {},
+  "tools/smartutils.js": {},
+  "tools/ssweb.js": {},
+  "tools/takaran-x.js": {
+    "skalaresep": "resepskala"
+  },
+  "tools/tanggalplus.js": {},
+  "tools/toesm-tocjs.js": {},
+  "tools/tourl.js": {
+    "upload": "tourl"
+  },
+  "tools/tts2.js": {
+    "tts2list": "listtts2"
+  },
+  "tools/ttsanime.js": {},
+  "tools/upch2.js": {},
+  "tools/vocalremover.js": {
+    "novocal": "instrumental"
+  },
+  "tools/waktukit.js": {
+    "tambahhari": "addhari"
+  },
+  "tools/worldclock.js": {
+    "jamdunia": "worldclock"
+  },
+  "zapi/askai.js": {
+    "openrouter": "askai"
+  }
+}

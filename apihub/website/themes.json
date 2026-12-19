@@ -1,0 +1,62 @@
+[
+  {
+    "id":"orbit", "name":"Orbit", "mode":"dark",
+    "bg":"#090c1d", "surface":"#14172c", "paper":"#0d1023", "ink":"#f6f6ff", "sub":"#a9afcd", "edge":"#313552",
+    "tone":"#b1a0ff", "fill":"#6647e4", "end":"#8358ee", "radius":22,
+    "sky":["#101632","#473a98","#bb8dfc","#ffc399","#6551bc","#292455","#10122c"]
+  },
+  {
+    "id":"lagoon", "name":"Lagoon", "mode":"light",
+    "bg":"#edf9f6", "surface":"#ffffff", "paper":"#f4faf9", "ink":"#123838", "sub":"#486869", "edge":"#c9e2de",
+    "tone":"#07736d", "fill":"#00786f", "end":"#046861", "radius":32,
+    "sky":["#e1f6f1","#88e2db","#ffefba","#ffe285","#49b9ad","#157f7f","#074649"]
+  },
+  {
+    "id":"vapor", "name":"Afterglow", "mode":"dark",
+    "bg":"#140d25", "surface":"#211733", "paper":"#170f29", "ink":"#fff4fb", "sub":"#c4abc9", "edge":"#493156",
+    "tone":"#ff89cb", "fill":"#b21a72", "end":"#7f30c8", "radius":9,
+    "sky":["#26113e","#aa42b4","#ff6679","#ffe996","#bd4cbd","#602580","#231039"]
+  },
+  {
+    "id":"paper", "name":"Sumi", "mode":"light",
+    "bg":"#f7f4ed", "surface":"#fffdf7", "paper":"#faf8f0", "ink":"#25241f", "sub":"#69645a", "edge":"#d6cfc2",
+    "tone":"#b22e1e", "fill":"#2b2925", "end":"#2b2925", "radius":3,
+    "sky":["#f7f4ed","#e9e5da","#fef6e7","#db422b","#c2c1b7","#767975","#202525"]
+  },
+  {
+    "id":"boreal", "name":"Aurora", "mode":"dark",
+    "bg":"#061813", "surface":"#0d261f", "paper":"#071c18", "ink":"#eefef6", "sub":"#a1c2b5", "edge":"#234a40",
+    "tone":"#7dedbd", "fill":"#0a7751", "end":"#086456", "radius":24,
+    "sky":["#09212c","#0b5c55","#61eeba","#e6ffd7","#228b76","#134c46","#041e1f"]
+  },
+  {
+    "id":"peach", "name":"Dune", "mode":"light",
+    "bg":"#fff2e5", "surface":"#fffaf6", "paper":"#fff5ec", "ink":"#402019", "sub":"#81564b", "edge":"#ebcbbc",
+    "tone":"#ad401d", "fill":"#bb441c", "end":"#a63514", "radius":18,
+    "sky":["#ffeede","#ffbb87","#ffe6aa","#fffae1","#ec9361","#cb563b","#702836"]
+  },
+  {
+    "id":"cobalt", "name":"Blueprint", "mode":"dark",
+    "bg":"#061534", "surface":"#0b2247", "paper":"#061b3c", "ink":"#f2faff", "sub":"#a7c2e4", "edge":"#294c77",
+    "tone":"#74d8ff", "fill":"#1f62df", "end":"#1157bf", "radius":4,
+    "sky":["#081b42","#123e8e","#178ad0","#b6efff","#32b7f1","#124a86","#071933"]
+  },
+  {
+    "id":"blossom", "name":"Sakura", "mode":"light",
+    "bg":"#fdf1f6", "surface":"#fffcfe", "paper":"#fdf4f8", "ink":"#41253c", "sub":"#7b556e", "edge":"#eccedd",
+    "tone":"#a32b68", "fill":"#ad2c69", "end":"#942e72", "radius":28,
+    "sky":["#faeaf6","#ffd6db","#fff0d7","#fff8ec","#d793b8","#ab588c","#4a2447"]
+  },
+  {
+    "id":"eclipse", "name":"Eclipse", "mode":"dark",
+    "bg":"#121211", "surface":"#1e1d1b", "paper":"#161614", "ink":"#fff8e9", "sub":"#c6bca9", "edge":"#423e34",
+    "tone":"#efc778", "fill":"#815621", "end":"#714721", "radius":12,
+    "sky":["#171716","#59472a","#e5ad53","#fff5c3","#af8c51","#4c3a25","#141310"]
+  },
+  {
+    "id":"pop", "name":"Daybreak", "mode":"light",
+    "bg":"#fff9d9", "surface":"#ffffff", "paper":"#fcfbf4", "ink":"#17171e", "sub":"#585549", "edge":"#292733",
+    "tone":"#4832da", "fill":"#4931db", "end":"#4931db", "radius":14,
+    "sky":["#fff9d9","#ffe97d","#ffc851","#ff704f","#aa95ff","#6147e3","#251b4a"]
+  }
+]

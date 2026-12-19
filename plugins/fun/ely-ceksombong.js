@@ -1,0 +1,23 @@
+// cr: Abdul MD — ported from Elysia Assistant V5 (cek/ceksombong.js)
+const __hm = require("../../lib/adapter/e10.js")
+const __meta = {
+  "name": "ceksombong",
+  "command": [
+    "ceksombong",
+    "sombong"
+  ],
+  "category": "fun",
+  "desc": "Cek tingkat kesombongan (radar hiburan interaktif)",
+  "usage": ".ceksombong [@user / reply / nama]",
+  "owner": false,
+  "group": false,
+  "private": false,
+  "premium": false,
+  "admin": false,
+  "botAdmin": false,
+  "cooldown": 5,
+  "needs": {
+    "apikeys": []
+  }
+}
+module.exports = __hm.plugin("cek/ceksombong", __meta)

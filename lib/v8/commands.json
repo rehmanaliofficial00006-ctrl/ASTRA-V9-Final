@@ -1,0 +1,734 @@
+[
+  {
+    "names": [
+      "menu",
+      "quickmenu"
+    ],
+    "desc": "Quick menu · allmenu for all commands",
+    "usage": "[all | list | text | category]",
+    "example": "all",
+    "role": "",
+    "category": "info"
+  },
+  {
+    "names": [
+      "allmenu",
+      "menuall",
+      "commands"
+    ],
+    "desc": "Har kaam ki ek command dekhein",
+    "usage": "",
+    "example": "",
+    "role": "",
+    "category": "info"
+  },
+  {
+    "names": [
+      "listmenu",
+      "categories"
+    ],
+    "desc": "Har kaam ki ek command dekhein",
+    "usage": "",
+    "example": "",
+    "role": "",
+    "category": "info"
+  },
+  {
+    "names": [
+      "category"
+    ],
+    "desc": "Kisi zumray ki commands dekhein",
+    "usage": "<category>",
+    "example": "ai",
+    "role": "",
+    "category": "info"
+  },
+  {
+    "names": [
+      "searchcmd",
+      "findcmd"
+    ],
+    "desc": "Naam se command dhoondein",
+    "usage": "<keyword> [page]",
+    "example": "video",
+    "role": "",
+    "category": "info"
+  },
+  {
+    "names": [
+      "help",
+      "usage",
+      "example",
+      "cmdinfo"
+    ],
+    "desc": "Command ka tareeqa, misaal aur ijazat dekhein",
+    "usage": "<command>",
+    "example": "play",
+    "role": "",
+    "category": "info"
+  },
+  {
+    "names": [
+      "tutorial"
+    ],
+    "desc": "Command ka istemal seekhein",
+    "usage": "[command]",
+    "example": "sticker",
+    "role": "",
+    "category": "info"
+  },
+  {
+    "names": [
+      "similar"
+    ],
+    "desc": "Milti julti commands dekhein",
+    "usage": "<command>",
+    "example": "pign",
+    "role": "",
+    "category": "info"
+  },
+  {
+    "names": [
+      "randomcmd"
+    ],
+    "desc": "Koi bhi command chun kar uski tafseel dekhein",
+    "usage": "",
+    "example": "",
+    "role": "",
+    "category": "info"
+  },
+  {
+    "names": [
+      "newcommands"
+    ],
+    "desc": "Version 8 mein shamil naye naam dekhein",
+    "usage": "[page]",
+    "example": "1",
+    "role": "",
+    "category": "info"
+  },
+  {
+    "names": [
+      "topcommands"
+    ],
+    "desc": "Sab se zyada istemal hone wali commands dekhein",
+    "usage": "",
+    "example": "",
+    "role": "",
+    "category": "info"
+  },
+  {
+    "names": [
+      "totalcommands",
+      "total",
+      "totaltags",
+      "totalcmd",
+      "totalcommand",
+      "totalfitur",
+      "totalfeature",
+      "totalfitur2",
+      "totalfeature2",
+      "totalcmd2",
+      "countplugin2",
+      "distribusi2"
+    ],
+    "previousAliases": true,
+    "desc": "Menu ki commands ginein",
+    "usage": "",
+    "example": "",
+    "role": "",
+    "category": "info"
+  },
+  {
+    "names": [
+      "welcome"
+    ],
+    "desc": "Khush aamdeed ka paigham chalu ya band karein",
+    "usage": "on|off",
+    "example": "on",
+    "role": "admin",
+    "category": "group"
+  },
+  {
+    "names": [
+      "setwelcome"
+    ],
+    "desc": "Khush aamdeed ka paigham likhein",
+    "usage": "<message>",
+    "example": "Salam {mention} • {group}",
+    "role": "admin",
+    "category": "group"
+  },
+  {
+    "names": [
+      "welcomestyle"
+    ],
+    "desc": "Khush aamdeed ka andaaz chunein",
+    "usage": "<1-10>",
+    "example": "4",
+    "role": "ownerGroup",
+    "category": "group"
+  },
+  {
+    "names": [
+      "setwelcomebg"
+    ],
+    "desc": "Khush aamdeed ka pas manzar badlein",
+    "usage": "[image]",
+    "example": "",
+    "role": "admin",
+    "category": "group"
+  },
+  {
+    "names": [
+      "resetwelcome"
+    ],
+    "desc": "Khush aamdeed ka card asal haalat mein laayein",
+    "usage": "",
+    "example": "",
+    "role": "admin",
+    "category": "group"
+  },
+  {
+    "names": [
+      "previewwelcome"
+    ],
+    "desc": "Khush aamdeed ka card dekhein",
+    "usage": "",
+    "example": "",
+    "role": "admin",
+    "category": "group"
+  },
+  {
+    "names": [
+      "goodbye"
+    ],
+    "desc": "Alvida ka paigham chalu ya band karein",
+    "usage": "on|off",
+    "example": "on",
+    "role": "admin",
+    "category": "group"
+  },
+  {
+    "names": [
+      "setgoodbye"
+    ],
+    "desc": "Alvida ka paigham likhein",
+    "usage": "<message>",
+    "example": "Salam {mention} • {group}",
+    "role": "admin",
+    "category": "group"
+  },
+  {
+    "names": [
+      "goodbyestyle"
+    ],
+    "desc": "Alvida ka andaaz chunein",
+    "usage": "<1-10>",
+    "example": "4",
+    "role": "ownerGroup",
+    "category": "group"
+  },
+  {
+    "names": [
+      "setgoodbyebg"
+    ],
+    "desc": "Alvida ka pas manzar badlein",
+    "usage": "[image]",
+    "example": "",
+    "role": "admin",
+    "category": "group"
+  },
+  {
+    "names": [
+      "resetgoodbye"
+    ],
+    "desc": "Alvida ka card asal haalat mein laayein",
+    "usage": "",
+    "example": "",
+    "role": "admin",
+    "category": "group"
+  },
+  {
+    "names": [
+      "previewgoodbye"
+    ],
+    "desc": "Alvida ka card dekhein",
+    "usage": "",
+    "example": "",
+    "role": "admin",
+    "category": "group"
+  },
+  {
+    "names": [
+      "welcomesettings"
+    ],
+    "desc": "Group ke dono cards ki settings dekhein",
+    "usage": "",
+    "example": "",
+    "role": "admin",
+    "category": "group"
+  },
+  {
+    "names": [
+      "themes"
+    ],
+    "desc": "Menu ke tamam rang dekhein",
+    "usage": "",
+    "example": "",
+    "role": "",
+    "category": "info"
+  },
+  {
+    "names": [
+      "theme"
+    ],
+    "desc": "Apna menu badlein",
+    "usage": "<1-10 | name>",
+    "example": "Neon Blue",
+    "role": "",
+    "category": "info"
+  },
+  {
+    "names": [
+      "previewtheme"
+    ],
+    "desc": "Naya menu azma kar dekhein",
+    "usage": "<name>",
+    "example": "Neon Blue",
+    "role": "",
+    "category": "info"
+  },
+  {
+    "names": [
+      "settheme"
+    ],
+    "desc": "Sab ka pehle se tay menu badlein",
+    "usage": "<name>",
+    "example": "Neon Blue",
+    "role": "owner",
+    "category": "info"
+  },
+  {
+    "names": [
+      "mytheme"
+    ],
+    "desc": "Apne menu ka naam dekhein",
+    "usage": "",
+    "example": "",
+    "role": "",
+    "category": "info"
+  },
+  {
+    "names": [
+      "resettheme"
+    ],
+    "desc": "Asal menu wapas laayein",
+    "usage": "",
+    "example": "",
+    "role": "",
+    "category": "info"
+  },
+  {
+    "names": [
+      "randomtheme"
+    ],
+    "desc": "Koi bhi naya rang chunein",
+    "usage": "",
+    "example": "",
+    "role": "",
+    "category": "info"
+  },
+  {
+    "names": [
+      "setmenubg",
+      "setmenuimage"
+    ],
+    "desc": "Tasveer ke saath menu ka pas manzar badlein",
+    "usage": "[image]",
+    "example": "",
+    "role": "owner",
+    "category": "info"
+  },
+  {
+    "names": [
+      "setmenucaption"
+    ],
+    "desc": "Menu ka paigham likhein",
+    "usage": "<message>",
+    "example": "Assalam o Alaikum",
+    "role": "owner",
+    "category": "info"
+  },
+  {
+    "names": [
+      "setmenustyle"
+    ],
+    "desc": "Menu ka andaaz badlein",
+    "usage": "text|rich",
+    "example": "rich",
+    "role": "owner",
+    "category": "info"
+  },
+  {
+    "names": [
+      "menusettings",
+      "customize"
+    ],
+    "desc": "Menu ki settings dekhein",
+    "usage": "",
+    "example": "",
+    "role": "",
+    "category": "info"
+  },
+  {
+    "names": [
+      "language",
+      "lang",
+      "zaban"
+    ],
+    "desc": "Apni zaban chunein",
+    "usage": "<language>",
+    "example": "roman",
+    "role": "",
+    "category": "info"
+  },
+  {
+    "names": [
+      "languages"
+    ],
+    "desc": "Dastiyab zabanain dekhein",
+    "usage": "",
+    "example": "",
+    "role": "",
+    "category": "info"
+  },
+  {
+    "names": [
+      "mylanguage"
+    ],
+    "desc": "Apni zaban dekhein",
+    "usage": "",
+    "example": "",
+    "role": "",
+    "category": "info"
+  },
+  {
+    "names": [
+      "resetlanguage"
+    ],
+    "desc": "Asal zaban par wapas aayein",
+    "usage": "",
+    "example": "",
+    "role": "",
+    "category": "info"
+  },
+  {
+    "names": [
+      "setlanguage"
+    ],
+    "desc": "Bot ki zaban chunein",
+    "usage": "<language>",
+    "example": "english",
+    "role": "owner",
+    "category": "info"
+  },
+  {
+    "names": [
+      "grouplanguage"
+    ],
+    "desc": "Group ki zaban chunein",
+    "usage": "<language>",
+    "example": "urdu",
+    "role": "admin",
+    "category": "group"
+  },
+  {
+    "names": [
+      "fav",
+      "favorite",
+      "addfav"
+    ],
+    "desc": "Pasandeeda commands mein shamil karein",
+    "usage": "<command>",
+    "example": "ping",
+    "role": "",
+    "category": "info"
+  },
+  {
+    "names": [
+      "delfav",
+      "unfav"
+    ],
+    "desc": "Pasandeeda commands se hatayein",
+    "usage": "<command>",
+    "example": "ping",
+    "role": "",
+    "category": "info"
+  },
+  {
+    "names": [
+      "favorites",
+      "favlist"
+    ],
+    "desc": "Pasandeeda commands dekhein",
+    "usage": "",
+    "example": "",
+    "role": "",
+    "category": "info"
+  },
+  {
+    "names": [
+      "clearfav"
+    ],
+    "desc": "Pasandeeda fehrist saaf karein",
+    "usage": "",
+    "example": "",
+    "role": "",
+    "category": "info"
+  },
+  {
+    "names": [
+      "recent",
+      "recentcommands",
+      "cmdhistory"
+    ],
+    "desc": "Haal hi mein istemal ki gayi commands dekhein",
+    "usage": "",
+    "example": "",
+    "role": "",
+    "category": "info"
+  },
+  {
+    "names": [
+      "clearrecent"
+    ],
+    "desc": "Haal ki commands saaf karein",
+    "usage": "",
+    "example": "",
+    "role": "",
+    "category": "info"
+  },
+  {
+    "names": [
+      "mystats",
+      "mostused"
+    ],
+    "desc": "Apne istemal ki tafseel dekhein",
+    "usage": "",
+    "example": "",
+    "role": "",
+    "category": "info"
+  },
+  {
+    "names": [
+      "ping"
+    ],
+    "desc": "Bot ka jawab dene ka waqt dekhein",
+    "usage": "",
+    "example": "",
+    "role": "",
+    "category": "info"
+  },
+  {
+    "names": [
+      "speed"
+    ],
+    "desc": "Bot ki raftaar dekhein ya video ki raftaar badlein",
+    "usage": "[0.5-3]",
+    "example": "",
+    "role": "",
+    "category": "info"
+  },
+  {
+    "names": [
+      "runtime",
+      "uptime",
+      "alive",
+      "botstatus",
+      "serverstatus"
+    ],
+    "desc": "Bot kitni der se chal raha hai",
+    "usage": "",
+    "example": "",
+    "role": "",
+    "category": "info"
+  },
+  {
+    "names": [
+      "version"
+    ],
+    "desc": "Abdul MD ka version dekhein",
+    "usage": "",
+    "example": "",
+    "role": "",
+    "category": "info"
+  },
+  {
+    "names": [
+      "storage"
+    ],
+    "desc": "RPG ka samaan ya owner ke liye disk ki jagah dekhein",
+    "usage": "[system]",
+    "example": "",
+    "role": "",
+    "category": "info"
+  },
+  {
+    "names": [
+      "health",
+      "cmdhealth"
+    ],
+    "desc": "Commands ki haalat dekhein",
+    "usage": "",
+    "example": "",
+    "role": "owner",
+    "category": "owner"
+  },
+  {
+    "names": [
+      "systeminfo",
+      "ram",
+      "cpu",
+      "performance"
+    ],
+    "desc": "Server ke wasail dekhein",
+    "usage": "",
+    "example": "",
+    "role": "owner",
+    "category": "owner"
+  },
+  {
+    "names": [
+      "checkcmd",
+      "cmdstatus",
+      "autofix"
+    ],
+    "desc": "Command ki haalat dekhein",
+    "usage": "<command>",
+    "example": "play",
+    "role": "owner",
+    "category": "owner"
+  },
+  {
+    "names": [
+      "apistatus"
+    ],
+    "desc": "API ki tayyari dekhein",
+    "usage": "",
+    "example": "",
+    "role": "owner",
+    "category": "owner"
+  },
+  {
+    "names": [
+      "pluginstatus"
+    ],
+    "desc": "Plugins ki tadaad dekhein",
+    "usage": "",
+    "example": "",
+    "role": "owner",
+    "category": "owner"
+  },
+  {
+    "names": [
+      "dependencies"
+    ],
+    "desc": "Packages ki jaanch karein",
+    "usage": "",
+    "example": "",
+    "role": "owner",
+    "category": "owner"
+  },
+  {
+    "names": [
+      "errors",
+      "errorlog"
+    ],
+    "desc": "Haal ki kharabiyan dekhein",
+    "usage": "",
+    "example": "",
+    "role": "owner",
+    "category": "owner"
+  },
+  {
+    "names": [
+      "clearerrors"
+    ],
+    "desc": "Kharabiyon ki fehrist saaf karein",
+    "usage": "",
+    "example": "",
+    "role": "owner",
+    "category": "owner"
+  },
+  {
+    "names": [
+      "cacheinfo"
+    ],
+    "desc": "Cache ki tafseel dekhein",
+    "usage": "",
+    "example": "",
+    "role": "owner",
+    "category": "owner"
+  },
+  {
+    "names": [
+      "clearcache"
+    ],
+    "desc": "Menu ka cache saaf karein",
+    "usage": "",
+    "example": "",
+    "role": "owner",
+    "category": "owner"
+  },
+  {
+    "names": [
+      "cleartemp"
+    ],
+    "desc": "Purani aarzi media files hatayein",
+    "usage": "",
+    "example": "",
+    "role": "owner",
+    "category": "owner"
+  },
+  {
+    "names": [
+      "reloadplugins"
+    ],
+    "desc": "Plugins dobara load karein",
+    "usage": "",
+    "example": "",
+    "role": "owner",
+    "category": "owner"
+  },
+  {
+    "names": [
+      "refreshmenu"
+    ],
+    "desc": "Menu dobara banayein",
+    "usage": "",
+    "example": "",
+    "role": "owner",
+    "category": "owner"
+  },
+  {
+    "names": [
+      "maintenance"
+    ],
+    "desc": "Dekh bhaal ka mode badlein",
+    "usage": "on|off",
+    "example": "on",
+    "role": "owner",
+    "category": "owner"
+  },
+  {
+    "names": [
+      "backup"
+    ],
+    "desc": "Database ki mehfooz naqal banayein",
+    "usage": "",
+    "example": "",
+    "role": "owner",
+    "category": "owner"
+  }
+]

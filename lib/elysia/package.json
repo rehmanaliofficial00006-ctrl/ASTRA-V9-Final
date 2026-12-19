@@ -1,0 +1,5 @@
+{
+  "name": "elysia-vendored",
+  "private": true,
+  "type": "module"
+}

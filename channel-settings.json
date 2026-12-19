@@ -1,0 +1,14 @@
+{
+  "channels": [
+    {
+      "id": "ch_1",
+      "name": "Abdul MD",
+      "link": "",
+      "jid": ""
+    }
+  ],
+  "defaultId": "ch_1",
+  "showMenuButton": true,
+  "showForwardLabel": true,
+  "forwardScope": "menu"
+}

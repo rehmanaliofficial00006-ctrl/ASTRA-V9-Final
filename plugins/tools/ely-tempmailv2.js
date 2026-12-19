@@ -1,0 +1,24 @@
+// cr: Abdul MD — ported from Elysia Assistant V5 (tools/tempmailv2.js)
+const __hm = require("../../lib/adapter/e10.js")
+const __meta = {
+  "name": "tempmailv2",
+  "command": [
+    "tempmailv2",
+    "tmp2",
+    "tempv2"
+  ],
+  "category": "tools",
+  "desc": "Tempmail Generator & Inbox Checker using CleanTempMail",
+  "usage": ".tempmailv2 [custom/random]",
+  "owner": false,
+  "group": false,
+  "private": false,
+  "premium": false,
+  "admin": false,
+  "botAdmin": false,
+  "cooldown": 3,
+  "needs": {
+    "apikeys": []
+  }
+}
+module.exports = __hm.plugin("tools/tempmailv2", __meta)

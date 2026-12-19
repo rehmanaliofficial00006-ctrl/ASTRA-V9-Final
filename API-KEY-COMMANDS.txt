@@ -1,0 +1,418 @@
+ASTRA V9 | API KEY REQUIREMENTS
+
+Based on registered modules, settings, provider checks and delegated code. No secrets included.
+Each row groups all spellings for one module. + means both settings, OR means either provider.
+Key presence does not verify account access, endpoint availability or quota.
+Some commands can still show usage, status or local output without a key.
+Use server environment variables and restart after configuration. Never post keys in WhatsApp.
+SMITH_TOKEN is an endpoint URL. BOARDGAME_API_KEY is embedded in the client game and must be a client-safe public key.
+Additional dynamic API hub routes, user-supplied tokens and unrecognised external providers are outside this list.
+
+PROVIDER SETTINGS FOR CORE ACTIONS | 489 command names | 180 modules
+
+[ABDUL_API_KEY + ABDUL_API_URL]  .spotify
+  plugins/downloader/spotify.js
+[AI_COVER_KEY]  .aicover, .covermiku, .covermodels, .coverpatrick, .covervillager, .listcover
+  plugins/ai/aicover.js
+[AI_COVER_KEY]  .cover
+  plugins/ai/hm-ai-aicover.js
+[ALBY_API_KEY]  .bypasslist, .listbypass, .suppbypass, .supportbypass
+  plugins/tools/suppbypass.js
+[ANABOT_API_KEY]  .izen, .skiplink
+  plugins/tools/izen.js
+[ANABOT_API_KEY]  .ringtone
+  plugins/audio/ringtone.js
+[AQUA_API_KEY]  .age-detect, .age-detection, .detectage
+  plugins/premium/age-detection.js
+[AQUA_API_KEY]  .claude-45, .deepseek-pro, .glm47, .gpt-oss2b, .meta-ai, .webpilot
+  plugins/ai/ai-models.js
+[AQUA_API_KEY]  .gpt2image, .gptimg2img, .image2image
+  plugins/premium/gpt2image.js
+[AQUA_API_KEY]  .kimi-v, .kimi-vision, .kimivision
+  plugins/ai/kimi-vision.js
+[AQUA_API_KEY]  .talkingphoto, .talkphoto
+  plugins/premium/talkingphoto.js
+[ARTAAI_FIREBASE_KEY]  .aiarta, .arta, .artagen, .artai
+  plugins/ai/artaai.js
+[BOARDGAME_API_KEY]  .battleshipmp, .bsmp
+  plugins/game/battleshipmp.js
+[BOARDGAME_API_KEY]  .mazeracemp, .qmp, .quoridor, .quoridormp
+  plugins/game/quoridormp.js
+[COVENANT_API_KEY]  .ai-rewriter, .airewriter, .rewriteai
+  plugins/ai/ai-rewriter.js
+[COVENANT_API_KEY]  .dramamelolo, .melolo, .melolodrama
+  plugins/search/melolo.js
+[CUKI_API_KEY]  .bhagavadgita, .gita, .gitagpt
+  plugins/ai/gita.js
+[CUKI_API_KEY]  .canvasstarboy, .efekstarboy, .starboy
+  plugins/image/o-starboy.js
+[CUKI_API_KEY]  .gachaistri
+  plugins/fun/gachawaifu.js
+[CUKI_API_KEY]  .gachasuami
+  plugins/fun/gachahusbu.js
+[CUKI_API_KEY]  .hotline
+  plugins/maker/hotline.js
+[CUKI_API_KEY]  .lahelu, .randommeme
+  plugins/fun/lahelu.js
+[CUKI_API_KEY]  .mcpe, .mcpedl, .mcpesearch, .searchmcpe
+  plugins/search/mcpedl.js
+[CUKI_API_KEY]  .pak-ustad, .pakustad, .tanyaustad
+  plugins/image/pakustad.js
+[CUKI_API_KEY]  .pap, .papcewe, .papcowo, .papfemboy
+  plugins/search/pap.js
+[CUKI_API_KEY]  .pins, .pinsearch, .pinterestsearch
+  plugins/search/ov-pin.js
+[CUKI_API_KEY]  .pinterest2
+  plugins/search/pin2.js
+[CUKI_API_KEY]  .searchtiktokfoto, .tiktokfoto, .ttfoto, .ttphotosearch
+  plugins/search/tiktokfoto.js
+[CUKI_API_KEY]  .susutaro, .taro
+  plugins/image/susutaro.js
+[CUKI_API_KEY]  .watercolor, .watercolortext, .wctext
+  plugins/image/o-watercolortext.js
+[CUKI_API_KEY]  .worm, .wormgpt
+  plugins/ai/o-wormgpt.js
+[DASHX_APIKEY]  .mcprofile, .mcstalk, .minecraftstalk, .stalkmc
+  plugins/tools/mcstalk.js
+[FFGUEST_SECRET]  .ffakun, .ffguest, .freefireguest
+  plugins/tools/ffguest.js
+[FGSI_API_KEY]  .sora
+  plugins/ai/sora2.js
+[FIREFLY_API_KEY]  .pinterestv, .pinv, .pinvid, .pinvideo
+  plugins/search/pinvid.js
+[FISHAUDIO_API_KEY]  .abdulaivn, .abdulvn, .aivn
+  plugins/ai/haimiyaaivn.js
+[GD_SECRET]  .carigd, .gdsearch, .searchgd, .searchlevel
+  plugins/search/searchgd.js
+[GD_SECRET]  .detailgd, .gdlevel, .infolevel, .levelgd
+  plugins/stalker/levelgd.js
+[GD_SECRET]  .gdprofile, .gdstalk, .stalkgd
+  plugins/stalker/stalkgd.js
+[GITHUB_TOKEN]  .gh, .ghctl, .git, .github
+  plugins/owner/github.js
+[GROQ_API_KEY]  .speechtotext, .transkrip
+  plugins/tools/o-transkrip.js
+[GROQ_API_KEY OR OPENROUTER_API_KEY]  .agent, .aiagent
+  plugins/tools/aiagent.js
+[IMAGE_UPLOAD_KEY]  .applecanvas, .applemusic, .applemusic-canvas
+  plugins/image/applemusic.js
+[IMAGE_UPLOAD_KEY]  .qrcustom
+  plugins/tools/qrcustom.js
+[IMG_PROMPT_TOKEN]  .imgprompt
+  plugins/tools/ai-imgprompt.js
+[KYZO_API_KEY]  .iqcm, .iqcmaker
+  plugins/maker/iqcmaker.js
+[KYZO_API_KEY]  .windowsmaker, .wm2
+  plugins/maker/windowsmaker.js
+[KYZZ_API_KEY]  .abdul-pulse
+  plugins/ai/haimiya-pulse.js
+[KYZZ_API_KEY]  .akursi, .ayatkursi
+  plugins/islam/ayatkursi.js
+[KYZZ_API_KEY]  .animehot, .hotanime
+  plugins/image/anime-hot.js
+[KYZZ_API_KEY]  .animeneko
+  plugins/image/neko.js
+[KYZZ_API_KEY]  .animequote2, .animequotes2, .qanime2, .quotesanime2
+  plugins/image/animequotes2.js
+[KYZZ_API_KEY]  .asma
+  plugins/islam/asmaulhusna-2.js
+[KYZZ_API_KEY]  .bacaansholat, .bacaansolat
+  plugins/islam/bacaansholat.js
+[KYZZ_API_KEY]  .baimage, .bluearchiveimg
+  plugins/image/bluearchive.js
+[KYZZ_API_KEY]  .bratgojov, .bratgojovid, .bratvgojo, .bratvideogojo, .bratvidgojo, .gojovbrat, .vidbratgojo
+  plugins/sticker/bratvidgojo.js
+[KYZZ_API_KEY]  .bratpink
+  plugins/sticker/bratpink.js
+[KYZZ_API_KEY]  .bratv2
+  plugins/sticker/bratv2.js
+[KYZZ_API_KEY]  .bratvermail, .bratvermeil
+  plugins/sticker/bratvermeil.js
+[KYZZ_API_KEY]  .bratvermailv, .bratvermeilv, .bratvermeilvid, .bratvidvermail, .bratvidvermeil
+  plugins/sticker/bratvidvermeil.js
+[KYZZ_API_KEY]  .bypasssfl, .sfl, .sflbypass
+  plugins/tools/sfl.js
+[KYZZ_API_KEY]  .cecanhijab, .cewehijab
+  plugins/image/hijaber.js
+[KYZZ_API_KEY]  .cecanjapan, .cewejepang
+  plugins/image/japan.js
+[KYZZ_API_KEY]  .cecanthailand, .cewethai
+  plugins/image/thailand.js
+[KYZZ_API_KEY]  .cewechina
+  plugins/image/china.js
+[KYZZ_API_KEY]  .cewekorea
+  plugins/image/korea.js
+[KYZZ_API_KEY]  .cewevietnam
+  plugins/image/vietnam.js
+[KYZZ_API_KEY]  .cosplay
+  plugins/anime/cosplay.js
+[KYZZ_API_KEY]  .deep-ai, .deepai
+  plugins/ai/deepai.js
+[KYZZ_API_KEY]  .drake, .memedrake
+  plugins/image/memedrake.js
+[KYZZ_API_KEY]  .fakecall, .fakevc
+  plugins/image/fakecall.js
+[KYZZ_API_KEY]  .fakechat, .fc, .qc, .quotechat
+  plugins/sticker/qc.js
+[KYZZ_API_KEY]  .genprompt, .prompt, .promptai, .promptgen
+  plugins/ai/promptgen.js
+[KYZZ_API_KEY]  .husbu
+  plugins/anime/husbu.js
+[KYZZ_API_KEY]  .igc, .igqc
+  plugins/image/igqc.js
+[KYZZ_API_KEY]  .imagepapayang, .papayang2
+  plugins/image/papayang.js
+[KYZZ_API_KEY]  .imagerandom, .randomimage
+  plugins/image/random.js
+[KYZZ_API_KEY]  .jarvis, .memejarvis
+  plugins/image/jarvis.js
+[KYZZ_API_KEY]  .jennie
+  plugins/image/jeni.js
+[KYZZ_API_KEY]  .jkt48stalk, .jktstalk, .stalkjkt
+  plugins/search/stalk-jkt.js
+[KYZZ_API_KEY]  .justina
+  plugins/image/justinaxie.js
+[KYZZ_API_KEY]  .kisahnabi, .nabi
+  plugins/islam/kisahnabi.js
+[KYZZ_API_KEY]  .neko
+  plugins/anime/neko.js
+[KYZZ_API_KEY]  .niatsolat
+  plugins/islam/niatsholat.js
+[KYZZ_API_KEY]  .pakustadz, .ustad, .ustadz
+  plugins/image/pakustadz.js
+[KYZZ_API_KEY]  .qnokia, .quotenokia
+  plugins/image/quotenokia.js
+[KYZZ_API_KEY]  .reminder
+  plugins/image/reminder.js
+[KYZZ_API_KEY]  .renegade, .wanglin
+  plugins/ai/wanglin.js
+[KYZZ_API_KEY]  .safelinku
+  plugins/tools/safelinku.js
+[KYZZ_API_KEY]  .sakana, .sakanaai
+  plugins/ai/sakana.js
+[KYZZ_API_KEY]  .sertifikattolol, .sertitolol
+  plugins/image/sertifikattolol.js
+[KYZZ_API_KEY]  .shizuku
+  plugins/ai/shizuku.js
+[KYZZ_API_KEY]  .stalkgi
+  plugins/search/stalk-genshin.js
+[KYZZ_API_KEY]  .stalktg, .tgstalk
+  plugins/search/stalk-tguser.js
+[KYZZ_API_KEY]  .stalktgch, .tgchstalk
+  plugins/search/stalk-tgch.js
+[KYZZ_API_KEY]  .stalktggroup, .tggroupstalk
+  plugins/search/stalk-tggroup.js
+[KYZZ_API_KEY]  .stalkttrepost, .ttrepost
+  plugins/search/stalk-ttrepost.js
+[KYZZ_API_KEY]  .stalktwitter, .stalkx, .twitstalk, .twitterstalk, .xstalk
+  plugins/tools/twitstalk.js
+[KYZZ_API_KEY]  .stalkwach, .wachstalk
+  plugins/search/stalk-wach.js
+[KYZZ_API_KEY]  .sub2unlock
+  plugins/tools/sub2unlock.js
+[KYZZ_API_KEY]  .sub4unlock
+  plugins/tools/sub4unlock.js
+[KYZZ_API_KEY]  .tafsir
+  plugins/islam/tafsir.js
+[KYZZ_API_KEY]  .venice, .veniceai
+  plugins/ai/venice.js
+[LOLHUMAN_API_KEY]  .3panel, .meme3
+  plugins/image/meme3.js
+[LOLHUMAN_API_KEY]  .callingcode
+  plugins/info/callingcode.js
+[LOLHUMAN_API_KEY]  .certpacar, .pacarcert, .pacarsertifikat, .sertifikatpacar
+  plugins/image/pacarsertifikat.js
+[LOLHUMAN_API_KEY]  .changemymind, .meme2
+  plugins/image/meme2.js
+[LOLHUMAN_API_KEY]  .detectface, .deteksiwajah, .facedetect, .facedetector
+  plugins/tools/facedetector.js
+[LOLHUMAN_API_KEY]  .drakememe, .meme1
+  plugins/image/meme1.js
+[LOLHUMAN_API_KEY]  .kanna, .kannabrat, .kannagen
+  plugins/sticker/kannabrat.js
+[LOLHUMAN_API_KEY]  .oh-no, .ohno, .ohnomeme
+  plugins/image/oh-no.js
+[LOLHUMAN_API_KEY]  .roboguru
+  plugins/ai/roboguru.js
+[LOLHUMAN_API_KEY]  .stickerwa, .stikerwa, .stkrwa, .wasearch, .wassticker
+  plugins/search/stikerwa.js
+[NEOXR_API_KEY]  .advance-comparation, .bandingkan-device, .compare
+  plugins/search/comparation.js
+[NEOXR_API_KEY]  .aianimegen, .anime-gen, .animegen, .genai-anime
+  plugins/ai/anime-gen.js
+[NEOXR_API_KEY]  .an1, .android1
+  plugins/search/android1.js
+[NEOXR_API_KEY]  .an1dl, .an1get, .android1-get
+  plugins/search/android1-get.js
+[NEOXR_API_KEY]  .anr, .audionoicereducer, .cleanaudio, .noisereducer
+  plugins/tools/audionoicereducer.js
+[NEOXR_API_KEY]  .apkmod, .apkpremium, .modapk2
+  plugins/search/apkmod.js
+[NEOXR_API_KEY]  .apkmod-get, .apkmodget, .getapkmod
+  plugins/search/apkmod-get.js
+[NEOXR_API_KEY]  .attp, .attp2, .attp3
+  plugins/sticker/attp.js
+[FAA_API_KEY]  .bingimage, .carigambar, .imagesearch
+  plugins/search/bingimage.js
+[NEOXR_API_KEY]  .bola, .football, .jadwalbola, .jadwalsepakbola, .soccer
+  plugins/info/jadwalbola.js
+[NEOXR_API_KEY]  .cai, .character-ai, .charai
+  plugins/ai/characterai.js
+[NEOXR_API_KEY]  .caramasak, .resep, .resepmasak, .resepmasakan
+  plugins/search/resep.js
+[NEOXR_API_KEY]  .caripixiv, .pixiv, .pixivsearch
+  plugins/search/pixiv.js
+[NEOXR_API_KEY]  .chord, .chords, .kunci, .kuncigitar
+  plugins/search/chords.js
+[NEOXR_API_KEY]  .countrystalk, .infonegara, .stalknegara
+  plugins/stalker/countrystalk.js
+[NEOXR_API_KEY]  .dcstalk, .discordstalk, .dsstalk, .stalkdc, .stalkdiscord
+  plugins/stalker/discordstalk.js
+[NEOXR_API_KEY]  .dlmusik, .downloadmusik, .getmusik
+  plugins/search/getmusik.js
+[NEOXR_API_KEY]  .e2i, .emoji2img, .emojiimg, .emojitoimage
+  plugins/tools/emojitoimage.js
+[NEOXR_API_KEY]  .e2s, .emoji2sticker, .emojisticker, .emojitoanimasi
+  plugins/tools/emojitoanimasi.js
+[NEOXR_API_KEY]  .emix, .emojimix, .mixemoji
+  plugins/sticker/emojimix.js
+[NEOXR_API_KEY]  .faceswap, .fs, .swapface
+  plugins/ai/faceswap.js
+[NEOXR_API_KEY]  .film, .lk21, .nonton
+  plugins/search/film.js
+[NEOXR_API_KEY]  .filmdetail, .filmget, .filminfo, .getfilm
+  plugins/search/filmget.js
+[NEOXR_API_KEY]  .fml, .fuckmylife
+  plugins/fun/fuckmylife.js
+[NEOXR_API_KEY]  .katacinta, .romanticquotes, .senja
+  plugins/fun/senja.js
+[NEOXR_API_KEY]  .line, .linepack, .linesticker
+  plugins/sticker/linesticker.js
+[NEOXR_API_KEY]  .memeindonesia
+  plugins/fun/meme.js
+[NEOXR_API_KEY]  .pddl, .pddownload, .pixeldrain, .pixeldraindl
+  plugins/downloader/o-pixeldraindl.js
+[NEOXR_API_KEY]  .puisi, .puisiku, .sajak
+  plugins/fun/puisi.js
+[NEOXR_API_KEY]  .qimg, .quoteimg, .quotes-image, .quotesimage
+  plugins/fun/quotesimage.js
+[NEOXR_API_KEY]  .robloxfind, .robloxplayer, .robloxsearch, .searchroblox
+  plugins/stalker/o-robloxplayer.js
+[NEOXR_API_KEY]  .smeme-animated, .smemevid
+  plugins/sticker/o-smeme-animated.js
+[NEXADEV_APIKEY]  .sstab, .sstablet, .sweb
+  plugins/tools/sstablet.js
+[OBSCURA_API_KEY]  .alightmotion-data, .am-data
+  plugins/tools/am-data.js
+[OMDB_API_KEY]  .imdb, .imdbinfo
+  plugins/search/imdb.js
+[PASTEBIN_API_KEY]  .paste, .pb
+  plugins/tools/pastebin.js
+[PASTEBIN_API_KEY]  .up-pb, .uppastebin
+  plugins/tools/uppastebin.js
+[PIXELAPI_KEY]  .rbg, .removebg
+  plugins/tools/removebg.js
+[SMITH_AUTH_TOKEN]  .chatsmith, .chatsmithai, .smith, .smithai
+  Additional setting for some paths: SMITH_TOKEN (token endpoint URL)
+  plugins/ai/smith.js
+[TERMAI_KEY]  .bard
+  plugins/ai/hm-ai-termai-chat.js
+[TERMAI_KEY]  .bardai, .deepseek-r1, .gpt3
+  plugins/ai/termai-chat.js
+[TERMAI_KEY]  .eleven, .elevenlabs
+  plugins/ai/hm-ai-termai-elevenlabs.js
+[TERMAI_KEY]  .songai, .termaicover, .voicecover
+  plugins/ai/hm-ai-termai-audio.js
+[TERMAI_KEY]  .songgenerator
+  plugins/ai/termai-audio.js
+[TERMAI_KEY]  .ttsel
+  plugins/ai/termai-elevenlabs.js
+[TERMAI_KEY]  .animediff, .avatar, .backgroundpantai, .bimg2img, .bingcreate, .bingedit, .bingimg, .clay, .clayfilter, .clayfilters, .cyberpunk, .cyborg, .dalle3, .dipantai, .emaskan, .finding, .goldkan, .hulk, .hulkkan, .imageedit, .img2bing, .ironman, .jadi-zombie, .jadifigur, .jadihulk, .jadipantai, .manusiaemas, .manusiasilver, .navikan, .pantai, .robotkan, .silverin, .silverkan, .toclay, .tofigur, .tozombie, .zombiefy
+  Additional setting for some paths: TERMAI_CDN_KEY
+  plugins/ai/termai-image.js
+[TERMAI_KEY]  .beach, .biruin, .birukan, .gelapin, .gelapkan, .hijauin, .hijaukan, .hitamkan, .irengin, .irengkan, .jadibiru, .kuningin, .kuningkan, .merahin, .merahkan, .orenin, .orenkan, .putihin, .putihkan, .unguin, .ungukan
+  Additional setting for some paths: TERMAI_CDN_KEY
+  plugins/ai/hm-ai-termai-image.js
+[TERMAI_KEY]  .enlarge, .imglarger, .jadianime, .jadinyata
+  Additional setting for some paths: TERMAI_CDN_KEY
+  plugins/ai/termai-filters.js
+[TERMAI_KEY]  .filters
+  Additional setting for some paths: TERMAI_CDN_KEY
+  plugins/ai/hm-ai-termai-filters.js
+[THERESAV_API_KEY]  .animebrat2, .bratanime2
+  plugins/sticker/animebrat2.js
+[THERESAV_API_KEY]  .animebrat3, .bratanime3
+  plugins/sticker/animebrat3.js
+[THERESAV_API_KEY]  .bratcewek2, .bratgirl2, .bratperempuan2, .cewekbrat2
+  plugins/sticker/bratcewek2.js
+[VAMX_API_KEY]  .netflixtoken, .nftoken
+  plugins/tools/nftoken-baru.js
+[VAMX_API_KEY]  .nftv
+  plugins/tools/hm-tools-nftoken.js
+[ZELAPI_KEY]  .boarding, .boardingpass, .nasapass
+  plugins/image/boardingpass.js
+
+[KYZZ_API_KEY OR AQUA_API_KEY]  .astrai
+  plugins/ai/astrai.js
+[KYZZ_API_KEY OR AQUA_API_KEY]  .astracode
+  plugins/ai/astracode.js
+[KYZZ_API_KEY OR AQUA_API_KEY]  .astrasummary
+  plugins/ai/astrasummary.js
+[KYZZ_API_KEY OR AQUA_API_KEY]  .astratranslate
+  plugins/ai/astratranslate.js
+[KYZZ_API_KEY OR AQUA_API_KEY]  .astrarewrite
+  plugins/ai/astrarewrite.js
+[KYZZ_API_KEY OR AQUA_API_KEY]  .astraquiz
+  plugins/ai/astraquiz.js
+[KYZZ_API_KEY]  .kyzzask
+  plugins/ai/kyzzask.js
+[AQUA_API_KEY]  .aquaask
+  plugins/ai/aquaask.js
+[NEOXR_API_KEY]  .astracountry
+  plugins/search/astracountry.js
+[CUKI_API_KEY]  .astrapins
+  plugins/search/astrapins.js
+[FISHAUDIO_API_KEY]  .astravoice, .fishsay
+  plugins/owner/astravoice.js
+
+[NEOXR_API_KEY]  .vsearchapi
+  plugins/search/vsearchapi.js
+
+OPTIONAL, FALLBACK OR MODE-SPECIFIC SETTINGS | 48 command names | 16 modules
+
+[ABDUL_API_KEY, GEMINI_API_KEY, GROQ_API_KEY]  .stt, .transcribe, .vai, .voiceai, .voicetext
+  plugins/ai/voiceai.js
+[ABDUL_API_KEY, GEMINI_API_KEY, GROQ_API_KEY, OPENROUTER_API_KEY]  .friendai, .humanai, .humanchat, .smartchat
+  plugins/ai/humanchat.js
+[CUKI_API_KEY]  .mangatoon, .mangatoonsearch, .mtoon, .searchmangatoon
+  plugins/search/mangatoon.js
+[FAA_API_KEY]  .aireal, .airealt, .airealtime
+  plugins/ai/airealtime.js
+[FAA_API_KEY]  .epsilon, .epsilonai
+  plugins/ai/epsilon.js
+[FAA_API_KEY]  .felo, .feloai
+  plugins/ai/felo.js
+[FAA_API_KEY]  .powerbrain, .powerbrainai
+  plugins/ai/powerbrain.js
+[FAA_API_KEY]  .publicai
+  plugins/ai/publicai.js
+[FIREFLY_API_KEY]  .aai, .autoai
+  plugins/group/autoai.js
+[GROQ_API_KEY]  .ai, .ask, .gpt, .tanya
+  plugins/tools/ai.js
+[IZZXD_KEY]  .chvote, .pollvote, .votech, .votech2, .votepoll, .votesaluran
+  plugins/channel/votepoll.js
+[OBSCURA_API_KEY]  .ceknik, .nik, .nikparser
+  plugins/tools/ely-nikparser.js
+[SCRAPER_API_KEY]  .autoscrape, .buatscraper, .scraper
+  plugins/tools/ely-scraper.js
+[SIPUTZX_API_KEY]  .iqcv2
+  plugins/image/iqcv2.js
+[TAYROO_API_KEY]  .a2ui, .aicard, .aiportfolio, .cardai
+  plugins/ai/aicard.js
+[TERMAI_KEY]  .clearsesichat, .resetaichat
+  plugins/ai/hm-ai-termai-autoai.js
+
+SEPARATE LEGACY CONFIGURATION | 11 command names | 3 modules
+[Alip Shop API key + base URL]  .ceksmm, .layananmm, .ordermm, .orderstatus, .smmbuy, .smmcek, .smmlist, .smmorder, .smmservices, .smmstatus, .smservices
+These handlers read config.alipshop via global.alipshop in settings.js. They are disabled by default. SMM_API_KEY alone does not enable them. Keep disabled unless paid operations are access-controlled.

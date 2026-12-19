@@ -11,7 +11,8 @@ module.exports = {
   plain: true,
   desc: 'View-Once media ko seedha aap ke (You) personal chat mein save/upload karein (open chat mein forward nahi hota)',
   usage: '(View-Once par reply karein)',
-  run: async ({ sock, msg, command, config }) => {
-    await vo.runVV({ sock, msg, config, cmdName: command === 'vv' ? vo.vvName() : command })
+  run: async ({ sock, msg, command, config, reply, isOwner }) => {
+    if(!msg?.key?.fromMe && !isOwner)return reply('Yeh command connected WhatsApp account ya bot owner ke liye hai.')
+    return vo.runVV({ sock, msg, config, reply, cmdName: command === 'vv' ? vo.vvName() : command })
   }
 }

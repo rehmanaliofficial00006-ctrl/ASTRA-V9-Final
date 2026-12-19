@@ -5,7 +5,7 @@
 const fs = require('node:fs')
 const path = require('node:path')
 const root = path.join(__dirname,'..')
-const files = ['ai/astrai','ai/astracode','ai/astrasummary','ai/astratranslate','ai/astrarewrite','ai/astraquiz','ai/kyzzask','ai/aquaask','search/astracountry','search/astrapins','owner/astravoice','owner/providerstatus','owner/providertest','info/providermenu','downloader/xv','downloader/ph','search/vsearchapi','search/vsearch']
+const files = ['ai/astrai','ai/astracode','ai/astrasummary','ai/astratranslate','ai/astrarewrite','ai/astraquiz','ai/kyzzask','ai/aquaask','search/astracountry','search/astrapins','owner/astravoice','owner/providerstatus','owner/providertest','info/providermenu','downloader/xv','downloader/ph','downloader/xn','downloader/rtd','search/vsearchapi','search/vsearch']
 const catalog = path.join(root,'COMMAND_AUDIT.tsv')
 const [header,...lines] = fs.readFileSync(catalog,'utf8').trim().split(/\r?\n/)
 const map = new Map(lines.map(l=>{const r=l.split('\t');return [r[0],r]}))

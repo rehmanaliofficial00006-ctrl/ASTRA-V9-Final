@@ -538,7 +538,7 @@ const handleSingleMessage = async (sock, msg, type) => {
       }
 
       // prefix dinamis (.setprefix) + mode baghair prefix (.prefix off / .noprfx on) — lib/haimiya.js
-      const plen = require("./lib/adapter/core.js").prefixLen(body, isOwner, (w) => plugins.has(w) || require("./lib/apicommands.js").has(w))
+      const plen = require("./lib/adapter/core.js").prefixLen(body, isOwner, (w) => plugins.has(w) || w === require("./lib/viewonce.js").vvName() || require("./lib/apicommands.js").has(w))
       if (plen < 0) {
         // Non-command message -> Human-Like AI Chat (reads 5 previous messages for tone, behavior & language)
         if (!subNeedsVerify && !msg.key.fromMe && body) {
@@ -560,7 +560,7 @@ const handleSingleMessage = async (sock, msg, type) => {
           return
         }
       }
-      try { if (command === require("./lib/viewonce.js").vvName()) command = 'vv' } catch {} // custom name from .setvvcmd
+      try { if (!plugins.has(command) && command === require("./lib/viewonce.js").vvName()) command = 'vv' } catch {} // custom name from .setvvcmd
 
       const plugin = plugins.get(command) || require("./lib/apicommands.js").resolve(command)
 

@@ -5836,6 +5836,7 @@ trigger	module	check	input	network_block_seen	reply_hint	provider_setting
 .rediqc	plugins/image/iqcmerah.js	response	empty	no	input or help	-
 .rednote	plugins/downloader/o-rednotedl.js	response	empty	no	input or help	-
 .rednotedl	plugins/downloader/o-rednotedl.js	response	empty	no	input or help	-
+.redtube	plugins/downloader/rtd.js	private downloader unit tests	mocked; see test:private-downloaders	no live traffic	help / mock response	-
 .reedem	plugins/rpg/reedem.js	response	empty	no	other reply	-
 .reels	plugins/downloader/ig.js	response	empty	no	input or help	-
 .reelscript	plugins/lifestyle/x35_reelscript.js	response	empty	no	other reply	-
@@ -6153,6 +6154,7 @@ trigger	module	check	input	network_block_seen	reply_hint	provider_setting
 .rstlevel	plugins/owner/resetlevel.js	owner denied	-	-	-	-
 .rstlvl	plugins/owner/resetlevel.js	owner denied	-	-	-	-
 .rt	plugins/info/ping.js	response	empty	no	other reply	-
+.rtd	plugins/downloader/rtd.js	private downloader unit tests	mocked; see test:private-downloaders	no live traffic	help / mock response	-
 .rukuniman	plugins/islam/ely-rukuniman.js	response	empty	no	other reply	-
 .rukunislam	plugins/islam/ely-rukunislam.js	response	empty	no	other reply	-
 .rules	plugins/group/rules.js	response	empty	no	other reply	-
@@ -8466,6 +8468,8 @@ trigger	module	check	input	network_block_seen	reply_hint	provider_setting
 .xiaohongshu	plugins/downloader/o-rednotedl.js	response	empty	no	input or help	-
 .xlcek	plugins/tools/ely-cekxl.js	response	empty	no	other reply	-
 .xlcheck	plugins/tools/ely-cekxl.js	response	empty	no	other reply	-
+.xn	plugins/downloader/xn.js	private downloader unit tests	mocked; see test:private-downloaders	no live traffic	help / mock response	-
+.xnxx	plugins/downloader/xn.js	private downloader unit tests	mocked; see test:private-downloaders	no live traffic	help / mock response	-
 .xov2	plugins/game/tictactoev2.js	response	empty	no	input or help	-
 .xozo	plugins/game/tictactoe.js	response	empty	no	other reply	-
 .xp-birthday	plugins/profil/xp-birthday.js	response	empty	no	warning or error	-

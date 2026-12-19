@@ -87,6 +87,31 @@ function reqMock({ method = 'GET', url = '/admin/api/me', headers = {}, body = '
   assert.ok(pulse.json.plans.active >= 0 && pulse.json.health.disabled >= 0 && pulse.json.rss > 0)
   assert.ok(cookie.startsWith('abdul_admin_sid='))
 
+  const uploadSong = songBase64=>reqMock({
+    method:'POST',url:'/admin/api/branding',
+    headers:{cookie,'content-type':'application/json','x-csrf-token':login.json.csrf},
+    body:JSON.stringify({songBase64,menuWithAudio:false})
+  })
+  const mp3=require('node:child_process').execFileSync('ffmpeg',['-v','error','-f','lavfi','-i','sine=frequency=440:duration=2','-f','mp3','pipe:1'])
+  const saved=await uploadSong('data:audio/mpeg;base64,'+mp3.toString('base64'))
+  assert.equal(saved.status,200,JSON.stringify(saved.json))
+  assert.equal(saved.json.branding.menuAudio,'uploaded:menu.mp3')
+  assert.equal(saved.json.branding.menuWithAudio,true)
+  assert.equal((await uploadSong('data:audio/mpeg;base64,'+Buffer.alloc(300).toString('base64'))).status,400)
+  const sent=[]
+  const ctx={sock:{sendMessage:async (_,payload)=>{sent.push(payload);return true}},msg:{pushName:'Ali'},from:'123@s.whatsapp.net',sender:'123@s.whatsapp.net',prefix:'.',command:'menu',text:''}
+  const map=new Map([['menu',{name:'menu',category:'info'}],['allmenu',{name:'allmenu',category:'info'}]])
+  const main=require('../lib/v8/main')
+  await main.run(ctx,map,new Map())
+  assert.equal(sent.length,2)
+  assert.ok(sent[0].image && sent[1].audio.equals(mp3) && !sent[1].ptt)
+  await main.run({...ctx,command:'allmenu'},map,new Map())
+  assert.equal(sent.length,3)
+  require('../lib/botcustom').savePatch({menuWithAudio:false})
+  await main.run(ctx,map,new Map())
+  assert.equal(sent.length,4)
+  console.log('PASS authenticated upload, invalid MP3, menu then song, allmenu and mute')
+
   const premium = (action, days) => reqMock({
     method:'POST',url:'/admin/api/users/action',
     headers:{cookie,'content-type':'application/json','x-csrf-token':login.json.csrf},

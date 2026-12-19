@@ -2,7 +2,7 @@
 FROM node:24-bookworm-slim
 
 RUN apt-get update \
- && apt-get install -y --no-install-recommends ffmpeg python3 make g++ git curl ca-certificates fontconfig fonts-dejavu-core fonts-noto-color-emoji libvips42 \
+ && apt-get install -y --no-install-recommends ffmpeg python3 make g++ git curl ca-certificates fontconfig fonts-dejavu-core fonts-noto-core fonts-noto-color-emoji libvips42 \
  && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app

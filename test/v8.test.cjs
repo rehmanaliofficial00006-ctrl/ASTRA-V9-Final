@@ -101,8 +101,9 @@ async function main() {
   assert.equal(idx.canonical.get('totalfitur2'),'totalcommands')
   assert.match(await run('runtime'),/Chalte hue/)
   assert.doesNotMatch(await run('version'),/Pong/)
-  assert.match(await run('menu','text'),/!font(?: |\n)/)
-  assert.ok((await run('menu','all 999999')).includes('!'+idx.displayNames.at(-1)))
+  const {sc}=require('../lib/fonts')
+  assert.ok((await run('menu','text')).includes('┋⬡ '+sc('font')+'\n'))
+  assert.ok((await run('menu','all 999999')).includes(sc(idx.displayNames.at(-1))))
   assert.ok((await run('totalcommands')).includes(idx.displayNames.length+' commands'))
   assert.ok((await run('totalfitur2')).includes(String(idx.displayNames.length)))
   assert.equal(cards.clip('A👩🏽‍💻B',4),'A')
@@ -113,8 +114,8 @@ async function main() {
   await require('./menu-audit.cjs')(plugins, root)
   for (const [k, a] of [...idx.displayGroups, ...[...idx.displayCategories].map(([k,v])=>['tag-'+k,v])]) {
     const body = await run('menu',k+' 999999')
-    const displayed = new Set(body.split('\n').flatMap(line=>{const m=line.match(/^◇  (\S+)$/);return m?[m[1]]:[]}))
-    for (const n of a) assert.ok(displayed.has('!'+n), n+' missing in '+k)
+    const displayed = new Set(body.split('\n').flatMap(line=>{const m=line.match(/^┋ ⬡ \*(\S+)\*$/);return m?[m[1]]:[]}))
+    for (const n of a) assert.ok(displayed.has(sc(n)), n+' missing in '+k)
     assert.doesNotMatch(body, /(?:Next|Previous|page) \d/i)
   }
   for(const n of idx.allNames){

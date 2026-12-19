@@ -91,16 +91,16 @@ module.exports = async function audit(plugins, root) {
     const full = /^(allmenu|menu all|menu text)$/.test(input)
     const parts = sent.map(c=>c.text||c.caption)
     const text = parts.join('\n')
-    assert.ok(text.includes('ASTRA BOT') && text.includes('*Description*') && text.includes('*Bio*'))
-    if(!noMedia && input!=='menu text') assert.ok(Buffer.isBuffer(sent[0].image))
-    for(const part of parts) assert.ok(part.length<=Number(process.env.MENU_TEXT_LIMIT||12000))
-    if(full) {
-      assert.ok(text.includes(baseline.length.toLocaleString('en-US')+' commands'))
-      const names = text.split('\n').filter(l=>l.startsWith('◇  '+prefix)).map(l=>l.slice(3+prefix.length))
-      assert.deepEqual(names,[...expected.values()].flat())
+    assert.equal(sent.length,1)
+    assert.ok(text.includes('ASTRA BOT') && text.includes('*Owner:*') && text.includes('*Version:*'))
+    if(!noMedia && !full)assert.ok(Buffer.isBuffer(sent[0].image))
+    if(full){
+      assert.ok(text.length<=65000 && text.includes('*Commands:* '+baseline.length))
+      if(input!=='menu text')assert.ok(Buffer.isBuffer(sent[0].contextInfo.externalAdReply.thumbnail))
+      const names=text.split('\n').filter(l=>l.startsWith('┋⬡ ')).map(l=>l.slice(3))
+      assert.deepEqual(names,[...expected.values()].flat().map(require('../lib/fonts').sc))
     } else {
-      const rows=text.split('\n').filter(l=>l.startsWith('◇  '))
-      assert.deepEqual(rows,[...expected.keys()].map(id=>'◇  *'+require('../lib/astramenu').titleCase(groups.labelOf(id))+'*'))
+      assert.ok(text.includes(require('../lib/astramenu').categoryList(expected)))
       assert.ok(text.includes(prefix+'allmenu'))
     }
     console.log('PASS',input,parts.length,'messages')
@@ -111,12 +111,12 @@ module.exports = async function audit(plugins, root) {
     sendMessage:async()=>assert.fail('unexpected duplicate menu')
   }},plugins)
   assert.ok(Buffer.isBuffer(picker.image))
-  assert.equal((picker.text.match(/^◇  /gm)||[]).length,13)
+  assert.equal((picker.text.match(/^┋ ⬡ /gm)||[]).length,13)
   const selection=JSON.parse(picker.buttons[0].buttonParamsJson)
   assert.equal(selection.title,'Select Category')
   const rows=selection.sections.flatMap(section=>section.rows)
   assert.deepEqual(new Set(rows.map(row=>row.id)),new Set([...expected.keys()].map(k=>'.menu '+k).concat('.allmenu')))
-  for (const r of rows) assert.ok(r.title.startsWith('◇ ')&&r.title.length<=24&&r.description.length<=72)
+  for (const r of rows) assert.ok(r.title.startsWith('⬡ ')&&r.title.length<=24&&r.description.length<=72)
   const old = process.env.MENU_TEXT_LIMIT
   try {
     delete process.env.MENU_TEXT_LIMIT
@@ -135,11 +135,11 @@ module.exports = async function audit(plugins, root) {
   for (const textOnly of [false, true]) {
     const sent = []
     await menu.send({ ...smallCtx, textOnly, sock: { sendMessage: async (_, c) => sent.push(c) } }, small, { all: true })
-    // Image mode: card with the header as caption, then text. Text mode: one message.
-    assert.equal(sent.length, textOnly ? 1 : 2)
+    // Each delivery mode uses one message.
+    assert.equal(sent.length, 1)
     const body = sent.map(c => c.text || c.caption).join('\n')
-    assert.ok(body.includes('Testing\n*Bio*  Available') && body.includes('◇  .hello'))
-    assert.equal((body.match(/^◇  /gm) || []).length, 1)
+    assert.ok(body.includes('*Commands:* 1') && body.includes('┋ ⬡ *ʜᴇʟʟᴏ*'))
+    assert.equal((body.match(/^┋ ⬡ /gm) || []).length, 1)
   }
   // Category by number and by name, and an unknown category.
   {
@@ -147,7 +147,7 @@ module.exports = async function audit(plugins, root) {
     const sock = { sendMessage: async (_, c) => sent.push(c) }
     const say = []
     await menu.send({ ...smallCtx, sock, reply: async t => say.push(t) }, small, { only: menu.categoryFilter('11') })
-    assert.ok(sent[0].text.includes('◇  .hello'))
+    assert.ok(sent[0].text.includes('┋ ⬡ *ʜᴇʟʟᴏ*'))
     await menu.send({ ...smallCtx, sock, reply: async t => say.push(t) }, small, { only: menu.categoryFilter('99') })
     assert.equal(say.length, 1)
   }

@@ -111,20 +111,20 @@ deployment. Replace the .env values on your server with the new keys if you rota
 
 ## Private direct-video command update
 
-.xv / .xvideos and .ph / .pornhub are owner-only private-chat commands. An adult owner must explicitly opt in with ADULT_DOWNLOADS_ENABLED=1 and restart. Use only publicly accessible, consensual adult videos the owner is authorized to download. No external site-wide search, playlists, browser cookies, logins, paywall or restrictions bypass. No extra API keys are needed.
+.xv / .xvideos, .ph / .pornhub, .xn / .xnxx and .rtd / .redtube are owner-only private-chat commands. An adult owner must explicitly opt in with ADULT_DOWNLOADS_ENABLED=1 and restart. Use only publicly accessible, consensual adult videos the owner is authorized to download. No playlists, browser cookies, logins, paywall or restrictions bypass. No extra API keys are needed.
 
 The size limit is now 300 MB (300,000,000 bytes) and the download timeout is ten minutes. Files over 64 MiB use document delivery, with a local file path passed to Baileys instead of loading the entire video into a JavaScript buffer. Files are deleted after the upload completes or fails. Hosting disk, network, WhatsApp upload limits and the supported MP4 format still apply.
 
-Search by name is limited to the owner's manually maintained catalog, stored locally in .astra-private/video-catalog.json (or under the configured data volume). It is not a search of the external sites. Only titles and direct authorized links added by the owner appear in results. The source/archive exclusions cover the catalog folder; chat history or other host-level backups may still retain private information.
+Plain names are sent to the corresponding website. The first valid video result downloads automatically. The explicit search subcommand uses the owner's saved catalog, stored locally in .astra-private/video-catalog.json (or under the configured data volume). Saved titles stay local during catalog searches. The source/archive exclusions cover the catalog folder; chat history or other host-level backups may still retain private information.
 
 - .xv add <title>|<authorized direct link> — save a title and link
 - .xv search <title> — find up to 10 matching saved titles
-- .xv <title> — shorthand for search
+- .xv <title> — download the first public result automatically
 - .xv pick <ID> — download the selected saved link
 - .xv remove <ID> — delete a saved link
 - .xv <direct link> — download a direct authorized video link
 
-The same subcommands work for .ph. Catalog entries are separated by command/site ID, and IDs are stable. It supports up to 200 entries. The commands continue to require yt-dlp installed in the existing bot's bin directory or system PATH.
+The same subcommands work for .ph, .xn and .rtd. Use .xn <name> for XNXX and .rtd <name> for RedTube. The .rt alias still shows uptime. Catalog entries are separated by command/site ID, and IDs are stable. It supports up to 200 entries. The commands continue to require yt-dlp installed in the existing bot's bin directory or system PATH.
 
 Verification: npm run test:private-downloaders passed eight mocked tests, including the 300 MB physical size boundary with a sparse test file, catalog matching, owner checks, large-document dispatch and cleanup. No live website downloads or real WhatsApp 300 MB uploads were performed. The nine previous provider tests also passed.
 

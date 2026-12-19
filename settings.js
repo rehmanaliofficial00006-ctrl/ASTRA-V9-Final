@@ -46,7 +46,7 @@ try {
 // 1. IDENTITY & STICKER
 // ════════════════════════════════════════════════════════════════
 global.botname       = process.env.BOT_NAME || 'ASTRA BOT'      // naam bot
-global.ownername     = 'Abdul MD'      // naam owner
+global.ownername     = process.env.OWNER_NAME || 'AbdulRehman'      // naam owner
 // Strict Number Roles (override via Railway environment variables)
 global.OWNER_NUMBER         = String(process.env.OWNER_NUMBER || '').replace(/\D/g, '')
 global.ownernumber          = global.OWNER_NUMBER // Alias for legacy plugins (always synced with OWNER_NUMBER)

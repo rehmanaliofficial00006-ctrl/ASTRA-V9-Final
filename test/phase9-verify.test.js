@@ -147,7 +147,7 @@ async function run() {
   } }, new Map());
   assert.strictEqual(messages.length, 1);
   assert.ok(!messages[0].buttons && !messages[0].sections);
-  assert.strictEqual((messages[0].text.match(/^◇  \*.+\*$/gm) || []).length, 13);
+  assert.strictEqual((messages[0].text.match(/^┋ ⬡ \*.+\*$/gm) || []).length, 13);
 
   // 5. Legacy category aliases
   assert.strictEqual(mg.getSelectSections().length, 4);

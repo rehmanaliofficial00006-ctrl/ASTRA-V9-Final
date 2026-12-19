@@ -1,4 +1,4 @@
-Menu commands: 4883 | Registered names: 8577
+Menu commands: 4885 | Registered names: 8581
 Catalog updated from existing audit and new provider modules. Run npm run commands for full registry regeneration.
 
 [set] ANTI & BOT SETTINGS (73)
@@ -4285,7 +4285,7 @@ vipnote
 viuprem
 ytsummarize
 
-[owner] OWNER COMMANDS (623)
+[owner] OWNER COMMANDS (625)
 $
 >
 abdul-otp
@@ -4725,6 +4725,7 @@ restore
 restorefile
 rpgadmin
 rstc
+rtd
 runcrm
 sampah
 savebotch
@@ -4905,6 +4906,7 @@ welcomeall
 welcomestyle
 whitelistgc
 whitelistmode
+xn
 xv
 ytcookies
 ytdebug

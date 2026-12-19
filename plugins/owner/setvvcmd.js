@@ -21,6 +21,7 @@ module.exports = {
     if (!/^[a-z][a-z0-9]{0,24}$/.test(raw)) {
       return reply('ℹ️ *Cara pakai:* .setvvcmd <nama>\nNama harus diawali huruf, hanya huruf dan angka (maks 25 karakter). Contoh: .setvvcmd save')
     }
+    if(!vo.BUILTIN.includes(raw) && (global.__vanPlugins?.()||[]).some(p=>[].concat(p.command||[]).includes(raw)))return reply('Yeh command pehle se use mein hai. Doosra naam chunein.')
     vo.setVvName(raw)
     return reply(`✅ Perintah view-once saver sekarang *.${raw}*.\n\nBalas view-once dengan .${raw} untuk menyimpannya di chat itu. (.vv, .vo, .viewonce dan .rvo tetap jalan.)`)
   }

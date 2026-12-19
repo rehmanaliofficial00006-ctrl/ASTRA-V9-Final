@@ -1,6 +1,6 @@
 # ASTRA V9 provider update — catalog audit
 
-The catalog includes 8577 names and 4883 displayed entries after duplicate removal. The old Fish Audio commands moved to the owner menu to protect credits. Full legacy runtime regeneration requires npm dependencies.
+The catalog includes 8581 names and 4885 displayed entries after duplicate removal. The old Fish Audio commands moved to the owner menu to protect credits. Full legacy runtime regeneration requires npm dependencies.
 
 | Category ID | Registered names | Displayed |
 | --- | ---: | ---: |
@@ -16,5 +16,5 @@ The catalog includes 8577 names and 4883 displayed entries after duplicate remov
 | islam | 162 | 108 |
 | info | 382 | 197 |
 | vip | 192 | 87 |
-| owner | 1327 | 623 |
-| Total | 8577 | 4883 |
+| owner | 1331 | 625 |
+| Total | 8581 | 4885 |

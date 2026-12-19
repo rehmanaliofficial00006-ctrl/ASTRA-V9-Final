@@ -5836,6 +5836,7 @@ redeeminvite	loaded	plugins/rpg/invite.js	rpg	-	invite	alias	unverified	play	inv
 rediqc	loaded	plugins/image/iqcmerah.js	image	-	iqcmerah	alias	unverified	create	iqcmerah	alias	-
 rednote	loaded	plugins/downloader/o-rednotedl.js	downloader	-	rednotedl	alias	unverified	dl	rednotedl	alias	-
 rednotedl	loaded	plugins/downloader/o-rednotedl.js	downloader	-	rednotedl	primary	unverified	dl	rednotedl	shown	-
+redtube	loaded	plugins/downloader/rtd.js	downloader	owner,private	rtd	alias	unverified	owner	rtd	alias	-
 reedem	loaded	plugins/rpg/reedem.js	rpg	-	reedem	primary	unverified	play	reedem	shown	-
 reels	loaded	plugins/downloader/ig.js	downloader	-	igdl	alias	unverified	dl	igdl	alias	-
 reelscript	loaded	plugins/lifestyle/x35_reelscript.js	lifestyle	-	reelscript	primary	unverified	tools	reelscript	shown	-
@@ -6153,6 +6154,7 @@ rstc	loaded	plugins/owner/rstc.js	owner	owner	rstc	primary	unverified	owner	rstc
 rstlevel	loaded	plugins/owner/resetlevel.js	owner	owner	resetlevel	alias	unverified	owner	resetlevel	alias	-
 rstlvl	loaded	plugins/owner/resetlevel.js	owner	owner	resetlevel	alias	unverified	owner	resetlevel	alias	-
 rt	loaded	plugins/info/ping.js	info	-	v7ping	alias	unverified	info	infobot	alias	-
+rtd	loaded	plugins/downloader/rtd.js	downloader	owner,private	rtd	primary	unverified	owner	rtd	shown	-
 rukuniman	loaded	plugins/islam/ely-rukuniman.js	islam	-	rukuniman	primary	unverified	islam	rukuniman	shown	-
 rukunislam	loaded	plugins/islam/ely-rukunislam.js	islam	-	rukunislam	primary	unverified	islam	rukunislam	shown	-
 rules	loaded	plugins/group/rules.js	group	group	rules	primary	unverified	group	rules	shown	-
@@ -8466,6 +8468,8 @@ xhsdl	loaded	plugins/downloader/o-rednotedl.js	downloader	-	rednotedl	alias	unve
 xiaohongshu	loaded	plugins/downloader/o-rednotedl.js	downloader	-	rednotedl	alias	unverified	dl	rednotedl	alias	-
 xlcek	loaded	plugins/tools/ely-cekxl.js	tools	-	cekxl	alias	unverified	tools	cekxl	alias	-
 xlcheck	loaded	plugins/tools/ely-cekxl.js	tools	-	cekxl	alias	unverified	tools	cekxl	alias	-
+xn	loaded	plugins/downloader/xn.js	downloader	owner,private	xn	primary	unverified	owner	xn	shown	-
+xnxx	loaded	plugins/downloader/xn.js	downloader	owner,private	xn	alias	unverified	owner	xn	alias	-
 xov2	loaded	plugins/game/tictactoev2.js	game	group	tictactoev2	alias	unverified	play	tictactoev2	alias	-
 xozo	loaded	plugins/game/tictactoe.js	game	group	xozo	primary	unverified	play	xozo	shown	-
 xp-birthday	loaded	plugins/profil/xp-birthday.js	profil	-	xp-birthday	primary	unverified	info	xp-birthday	shown	-

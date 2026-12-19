@@ -131,3 +131,70 @@ test('name search results and large-file document delivery preserve file until s
     await fs.rm(dir,{recursive:true,force:true})
   }
 })
+
+for(const [site,link,selector,key] of [['xv',xv,'thumb-block','k'],['ph',ph,'pcVideoListItem','search']]) {
+  test(site+' multiword name sends first valid result directly',async t=>{
+    const old=process.env.ADULT_DOWNLOADS_ENABLED
+    t.after(()=>{if(old===undefined)delete process.env.ADULT_DOWNLOADS_ENABLED;else process.env.ADULT_DOWNLOADS_ENABLED=old})
+    process.env.ADULT_DOWNLOADS_ENABLED='1'
+    const calls=[],sent=[],replies=[],pages=[]
+    const target=new URL(link)
+    const html='<li class="'+selector+'"><a href="https://invalid.example/video12345"></a><a href="'+target.pathname+target.search+'#test"></a><a href="'+link.replace("test","second")+'"></a></li>'
+    const plugin=make(site,[],async url=>{
+      calls.push(url)
+      return {size:20,file:'clip.mp4',cleanup:async()=>calls.push('clean')}
+    },async page=>{pages.push(page);return new Response(pages.length===1?'':html)})
+    const ctx={from:'123@lid',isOwner:true,isGroup:false,text:'Demo & name',reply:m=>replies.push(m),sock:{sendMessage:async(j,m)=>sent.push(m)}}
+    await plugin.run({...ctx,isGroup:true})
+    await plugin.run({...ctx,text:'https://invalid.example/'})
+    assert.equal(pages.length,0)
+    await plugin.run(ctx)
+    assert.equal(calls.length,0)
+    assert.match(replies.at(-1),/result nahi/)
+    await plugin.run(ctx)
+    assert.equal(pages[1].hostname,target.hostname)
+    assert.equal(pages[1].searchParams.get(key),ctx.text)
+    assert.deepEqual(calls,[link,'clean'])
+    assert.deepEqual(sent,[{video:{url:'clip.mp4'},mimetype:'video/mp4'}])
+  })
+}
+
+for(const [site,alias,pathPart,card,searchPath] of [
+  ['xn','xnxx','/video-abc123/demo','thumb-block','/search/demo+%26+test'],
+  ['rtd','redtube','/123456','video_link_container','/?search=demo+%26+test']
+]){
+  test(site+' registration, direct links, access and first search result',async t=>{
+    const old=process.env.ADULT_DOWNLOADS_ENABLED
+    t.after(()=>{if(old===undefined)delete process.env.ADULT_DOWNLOADS_ENABLED;else process.env.ADULT_DOWNLOADS_ENABLED=old})
+    const plugin=require('../plugins/downloader/'+site)
+    assert.deepEqual(plugin.command,[site,alias])
+    assert.ok(plugin.owner && plugin.private)
+    const base='https://www.'+alias+'.com'
+    const url=base+pathPart
+    for(const bad of [base+'.invalid'+pathPart,base+'/search/test',xv,ph,'http://localhost'+pathPart])
+      assert.equal(parseLink(site,bad),null)
+    const sent=[],pages=[],downloads=[],messages=[]
+    const p=make(site,[alias],async u=>{
+      downloads.push(u)
+      return {file:'mock.mp4',size:100}
+    },async page=>{
+      pages.push(page.href)
+      if(pages.length===1)return new Response('',{status:403})
+      return new Response('<div class="'+card+'"><a href="https://example.org/123"></a><a href="'+pathPart+'?ref=x"></a></div>')
+    })
+    const ctx={from:'123@lid',isOwner:true,isGroup:false,text:'demo & test',reply:m=>messages.push(m),sock:{sendMessage:async(j,m)=>sent.push(m.video.url)}}
+    process.env.ADULT_DOWNLOADS_ENABLED='0'
+    await p.run(ctx)
+    process.env.ADULT_DOWNLOADS_ENABLED='1'
+    await p.run({...ctx,isOwner:false})
+    await p.run({...ctx,isGroup:true})
+    assert.equal(pages.length,0)
+    await p.run(ctx)
+    assert.match(messages.at(-1),/403/)
+    await p.run(ctx)
+    await p.run({...ctx,text:url+'#test'})
+    assert.deepEqual(pages,[base+searchPath,base+searchPath])
+    assert.deepEqual(downloads,[url,url])
+    assert.deepEqual(sent,['mock.mp4','mock.mp4'])
+  })
+}

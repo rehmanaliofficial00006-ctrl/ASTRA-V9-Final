@@ -23,12 +23,23 @@ Telegram optional hai. WhatsApp ki existing pairing aur session ko waise hi rehn
 1. [Telegram API development tools](https://my.telegram.org/apps) mein apni app banayein. Railway Variables mein `TELEGRAM_API_ID` (number) aur `TELEGRAM_API_HASH` (32 hex characters) add karein. BotFather token ki zaroorat nahi hai.
 2. Apna existing `HM_SECRET` (kam az kam 32 random characters) aur strong `OWNER_MENU_PASSWORD` rakhein. Naye setup ke liye `openssl rand -hex 32` se secret bana sakte hain. Secret badalne se pehle purane encrypted data ki migration plan karein. Credentials, login QR aur session files private rakhein.
 3. `DATA_DIR=/app/data` par persistent volume rakhein. Ek replica deploy karein. Local setup par Node 24, `npm ci` aur `npm start` use karein.
-4. `/admin` → **Pairing** → **Link Telegram** kholein. Admin password confirm karein. Phone par Telegram → **Settings** → **Devices** → **Link Desktop Device** se QR scan karein. Agar two-step verification on hai to Telegram ka password sirf apne private panel mein dein. Password save nahi hota. QR refresh hota rehta hai aur linking request 3 minutes ke baad band ho jati hai.
-5. Telegram Saved Messages mein `.ping` aur `.menu` bhejein. WhatsApp mein bhi `.ping` check karein. Restart ke baad Telegram encrypted session se reconnect hota hai. **Reconnect** se saved session retry kar sakte hain.
+4. `TELEGRAM_CHAT_ID` mein **ek** chat select karein. Saved Messages ke liye `me`, private chat ke liye us chat ki positive ID aur group ke liye poori negative ID (misal `-1001234567890`) rakhein. Khaali ya invalid setting par Telegram commands band rahengi, pehle se linked account par bhi. Setting badalne par service restart karein.
+5. Neeche se ek login method chunein. Agar session pehle se saved hai to **Reconnect** use karein. Chat badalne ke liye dobara login ki zaroorat nahi hai.
+
+### Phone number aur Telegram code
+
+1. Apni deployed ASTRA service ka private interactive terminal kholein. Railway CLI mein sahi project aur service select karke [railway ssh](https://docs.railway.com/cli/ssh) chalayein. Usi running container mein `cd /app` aur phir `npm run telegram:login` chalayein. Is command ko build ya start command mein mat lagayein.
+2. Apna number international format mein, Telegram login code aur agar poocha jaye to two-step password dein. Input screen par nahi dikhega. Code ya password ko chat, shell command, logs ya Railway Variables mein paste na karein. Har prompt 2 minute baad band hota hai. Telegram agar wait time bataye to dobara koshish se pehle intezar karein.
+3. Chat ID dhoondne ke liye login ke baad prompt par `y` dein. Private terminal mein recent chats ke naam aur IDs dikhengi. Enter se skip kar sakte hain. Apni chuni hui ID ko `TELEGRAM_CHAT_ID` mein save karke redeploy karein. Session ke liye persistent volume zaroori hai.
+4. Agar service restart nahi ki to `/admin` → **Pairing** → **Refresh** → **Reconnect** use karein. Code login se existing session replace nahi hota.
+
+### QR login
+
+`/admin` → **Pairing** → **Link Telegram by QR** mein admin password confirm karein. Telegram → **Settings** → **Devices** → **Link Desktop Device** se QR scan karein. Agar two-step verification on hai to Telegram ka password sirf apne private panel mein dein. QR request 3 minutes baad band ho jati hai.
 
 ### Telegram commands
 
-Apne bheje hue commands hi chalte hain. Jis chat mein command likhein ge, jawab bhi wahin aapke account se jayega. Private kaam ke liye Saved Messages use karein. Forwarded messages aur channel posts ignore hote hain. WhatsApp aur Telegram ke darmiyan messages forward nahi hote.
+Selected chat mein apne linked account se `.ping`, `.chatid` (ya `.id`) aur `.menu` test karein. Baaki chats mein commands ignore hongi. Doosre members, forwarded messages aur channel posts se commands nahi chalengi. Chat filter command shuru hone ki jagah ko restrict karta hai. Linked device ko Telegram cloud chats ka access milta hai. `.save` aur `.remind` ka result Saved Messages mein jayega. WhatsApp aur Telegram ke darmiyan messages forward nahi hote.
 
 [Telegram ki poori command list](TELEGRAM_COMMANDS.txt) mein 28 categories hain. Har command ka ek main naam hai. Uske doosre naam dekhne ke liye `.help` ke saath command likhein.
 

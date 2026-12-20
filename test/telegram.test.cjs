@@ -10,6 +10,7 @@ process.chdir(dir)
 process.env.DATA_DIR = dir
 process.env.OWNER_NUMBER = '923000000000'
 process.env.HM_SECRET = require('node:crypto').randomBytes(32).toString('hex')
+process.env.TELEGRAM_CHAT_ID = 'me'
 process.env.TELEGRAM_API_ID = '12345'
 process.env.TELEGRAM_API_HASH = 'a'.repeat(32)
 after(() => process.once('exit', () => {
@@ -99,6 +100,7 @@ test('outgoing and Saved Messages only, with deduplication, scoped replies and n
   const call = (message, extra = {}) => receive({ message: {
     message, out: true, senderId: 123, chatId: -987, getInputChat: async () => 'group', id: ++id, ...extra
   } })
+  process.env.TELEGRAM_CHAT_ID = '-987'
   await call('.ping', {out:false, senderId:444})
   await call('.ping', {senderId:456})
   await call('.ping', {fwdFrom:{}})
@@ -112,13 +114,16 @@ test('outgoing and Saved Messages only, with deduplication, scoped replies and n
   assert.equal(sent.length, 1)
   assert.equal(sent[0].peer, 'group')
   assert.match(sent[0].message,/30/)
+  process.env.TELEGRAM_CHAT_ID = 'me'
   await call('/ping', {chatId:123, out:false})
   assert.equal(sent[1].peer, 'me')
   assert.match(sent[1].message,/Pong/)
+  process.env.TELEGRAM_CHAT_ID = '-987'
   await call('.ig https://example.com')
   assert.match(sent[2].message,/instagram\.com/)
   await call('.translate')
   assert.match(sent[3].message,/language/)
+  process.env.TELEGRAM_CHAT_ID = 'me'
 })
 
 test('real GramJS event, personalized menu image and uploaded song in order', async () => {
@@ -273,12 +278,13 @@ test('cross-platform text, fonts, conversions, mixed engines and HTML documents'
 
 test('Telegram reminder and bookmarks go to self, poll uses a serializable Telegram payload',async () => {
   const call=simulator()
+  process.env.TELEGRAM_CHAT_ID = '-65'
   const fromGroup={chatId:-65,getInputChat:async()=>'group'}
   const [scheduled,confirmation]=await call('.remind 15m call mom',fromGroup)
   assert.equal(scheduled.peer,'me')
   assert.ok(Math.abs(scheduled.schedule-Date.now()/1000-900)<3)
   assert.equal(confirmation.peer,'group')
-  assert.equal((await call('.remind 0m invalid'))[0].schedule,undefined)
+  assert.equal((await call('.remind 0m invalid',fromGroup))[0].schedule,undefined)
   const [saved]=await call('.save',{ ...fromGroup,replyTo:{replyToMsgId:5},getReplyMessage:async()=>({message:'meeting',chatId:-65}) })
   assert.match(saved.message,/meeting/)
   assert.equal(saved.peer,'me')
@@ -287,6 +293,7 @@ test('Telegram reminder and bookmarks go to self, poll uses a serializable Teleg
   assert.ok(sent.file instanceof Api.InputMediaPoll)
   assert.ok(sent.file.getBytes().length>0)
   assert.equal(sent.file.poll.answers.length,2)
+  process.env.TELEGRAM_CHAT_ID = 'me'
   assert.equal((await call('.cleanlink https://example.org/?foo=1&utm_source=test'))[0].message,'https://example.org/?foo=1')
   assert.equal((await call('.textfile سلام'))[0].file.buffer.toString(),'سلام')
   assert.equal((await call('.pdf This is a test'))[0].file.buffer.subarray(0,4).toString(),'%PDF')
@@ -322,4 +329,92 @@ test('caption and reply edits use actual image, audio and video buffers, bounded
   const [frame]=await call('.vframe 0',quoted(src(video,'video/mp4')))
   assert.ok(frame.file?.buffer?.length,frame.message)
   assert.equal((await sharp(frame.file.buffer).metadata()).height,64)
+})
+
+test('one exact chat only, including marked IDs, with no fallback when missing or malformed',async t=>{
+  t.after(()=>{process.env.TELEGRAM_CHAT_ID='me'})
+  const call=simulator()
+  const chatId=-1001234567890n
+  const group={chatId,getInputChat:async()=>'group'}
+  for(const bad of ['', '*', '0', 'me,123', '123.0', '123,456', '0123']) {
+    process.env.TELEGRAM_CHAT_ID=bad
+    assert.deepEqual(await call('.ping'),[])
+    assert.deepEqual(await call('.id',group),[])
+  }
+  process.env.TELEGRAM_CHAT_ID=String(chatId)
+  assert.deepEqual(await call('/ping'),[])
+  assert.deepEqual(await call('.chatid',{...group,chatId:chatId+1n}),[])
+  assert.deepEqual(await call('.menu',{...group,out:false,senderId:456}),[])
+  const [reply]=await call('/chatid',group)
+  assert.equal(reply.peer,'group')
+  assert.match(reply.message,/-1001234567890/)
+  process.env.TELEGRAM_CHAT_ID='me'
+  assert.deepEqual(await call('.ping',group),[])
+  assert.match((await call('.ping'))[0].message,/Pong/)
+})
+
+test('personal phone login, optional 2FA, encrypted restore and no session replacement',async t=>{
+  const {login}=require('../lib/telegram/login')
+  const device=require('../lib/telegram/device')
+  const file=path.join(dir,'.astra-private','code.session')
+  t.after(()=>fs.rmSync(file,{force:true}))
+  const lines=[]
+  const inputs=['+15555550199','01234','abc-2fa','y']
+  let closed=0
+  const api={
+    ask:async()=>inputs.shift(), report:line=>{lines.push(line)},
+    device:{...device,sessionFile:()=>file,makeClient:()=>({
+      async connect(){},async destroy(){closed++},
+      async signInUser(keys,flow){
+        assert.equal(keys.apiId,12345)
+        assert.equal(flow.phoneNumber,'+15555550199')
+        assert.equal(await flow.phoneCode(),'01234')
+        assert.equal(await flow.password(),'abc-2fa')
+        return me
+      },
+      session:{save:()=> 'test-code-session'},
+      async getDialogs(){return [{title:'Study\nGroup',id:-456},{entity:{broadcast:true},title:'News',id:-789}]}
+    })}
+  }
+  assert.equal(await login(api),true)
+  assert.equal(closed,1)
+  assert.equal(inputs.length,0)
+  assert.ok(lines.includes('-456  Study Group'))
+  assert.doesNotMatch(lines.join(' '),/News|test-code-session|555555|01234|abc-2fa/)
+  const data=fs.readFileSync(file,'utf8')
+  assert.match(data,/^enc:v1:/)
+  assert.equal(fs.statSync(file).mode&0o777,0o600)
+  assert.throws(()=>device.saveNewSession(file,'other-session'),{code:'EEXIST'})
+  assert.equal(await login(api),undefined)
+  assert.equal(fs.readFileSync(file,'utf8'),data)
+  const restored=createDevice({file,connect(session){
+    assert.equal(session,'test-code-session')
+    return {async connect(){},getMe:async()=>me,addEventHandler(){},session:{save:()=>session},async destroy(){}}
+  }})
+  t.after(()=>restored.stop())
+  assert.equal(restored.restore(),true)
+  await waitFor(()=>restored.status().state==='linked')
+  assert.equal(restored.status().chat,'123')
+})
+
+test('phone login stops after Telegram rate limit, hides error details and rejects non-TTY',async()=>{
+  const {login}=require('../lib/telegram/login')
+  const file=path.join(dir,'failed.session')
+  let calls=0
+  const lines=[]
+  await login({ask:async()=>'+15555550199',report:v=>{lines.push(v)},device:{
+    settings:()=>({}),sessionFile:()=>file,makeClient:()=>({
+      async connect(){},async destroy(){},async signInUser(keys,flow){
+        calls++
+        await flow.onError(Object.assign(Error('sensitive'),{seconds:125}))
+      }
+    })
+  }})
+  assert.equal(calls,1)
+  assert.equal(fs.existsSync(file),false)
+  assert.match(lines[0],/125 seconds/)
+  assert.doesNotMatch(lines[0],/sensitive/)
+  const proc=require('node:child_process').spawnSync(process.execPath,[require.resolve('../lib/telegram/login')],{input:'dummy',encoding:'utf8'})
+  assert.equal(proc.status,1)
+  assert.match(proc.stderr,/interactive terminal/)
 })

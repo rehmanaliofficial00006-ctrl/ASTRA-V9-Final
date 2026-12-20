@@ -19,6 +19,7 @@
     "test:providers": "node --test test/astra-providers.test.cjs",
     "test:private-downloaders": "node --test test/private-downloader.test.cjs",
     "test:video-search": "node --test test/video-search-command.test.cjs",
+    "telegram:login": "node lib/telegram/login.js",
     "test:telegram": "node --test test/telegram.test.cjs"
   },
   "engines": {

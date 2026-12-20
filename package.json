@@ -1,7 +1,7 @@
 {
   "name": "abdul-md",
   "version": "9.0.0",
-  "description": "ASTRA MD - WhatsApp and optional Telegram personal device",
+  "description": "ASTRA MD - WhatsApp and optional Telegram Bot API",
   "main": "bot.js",
   "scripts": {
     "start": "node start.js",
@@ -19,7 +19,6 @@
     "test:providers": "node --test test/astra-providers.test.cjs",
     "test:private-downloaders": "node --test test/private-downloader.test.cjs",
     "test:video-search": "node --test test/video-search-command.test.cjs",
-    "telegram:login": "node lib/telegram/login.js",
     "test:telegram": "node --test test/telegram.test.cjs"
   },
   "engines": {
@@ -99,7 +98,6 @@
     "similarity": "^1.2.1",
     "socks-proxy-agent": "^8.0.2",
     "syntax-error": "^1.4.0",
-    "telegram": "2.26.22",
     "tesseract.js": "^5.1.1",
     "tough-cookie": "^5.1.2",
     "translate": "^3.1.0",

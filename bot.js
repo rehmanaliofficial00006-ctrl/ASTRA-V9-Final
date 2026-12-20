@@ -1197,12 +1197,14 @@ try { require('./lib/abdulapi.js').sync() } catch (e) { console.log('[ABDUL-API]
 global.__abdulReload = loadPlugins
 for(const signal of ['SIGTERM','SIGINT'])process.once(signal,()=>{
   stopping=true
+  try { require("./lib/telegram/device").stop() } catch {}
   for(const sock of global.__abdulSocks||[])try{sock.end()}catch{}
   try{require('./lib/v8/store').flush()}catch{}
   setTimeout(()=>process.exit(0),750)
 })
 global.__restartMainBot = () => startBot({})
 startBot()
+try { require("./lib/telegram/device").restore() } catch { console.log("[Telegram] Startup failed. Check admin pairing.") }
 try { require('./lib/watchdog.js').start() } catch (e) { console.log('[WATCHDOG]', e.message) }
 global.__abdulBootOk = true
 

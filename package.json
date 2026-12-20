@@ -1,7 +1,7 @@
 {
   "name": "abdul-md",
   "version": "9.0.0",
-  "description": "Abdul MD - WhatsApp Bot (Roman Urdu Edition, Baileys, CommonJS)",
+  "description": "ASTRA MD - WhatsApp and optional Telegram personal device",
   "main": "bot.js",
   "scripts": {
     "start": "node start.js",
@@ -10,7 +10,7 @@
     "test:website": "node test/website.cjs",
     "postinstall": "node -e \"const fs=require('fs');if(fs.existsSync('apihub/package.json'))require('child_process').execSync('npm ci --include=optional --prefix apihub --no-audit --no-fund',{stdio:'inherit'})\"",
     "clean-session": "node clean-session.js",
-    "test": "node test/media-size.cjs && npm run test:providers && npm run test:private-downloaders && npm run test:video-search && node test/v9.cjs && node test/mode.test.js && node test/security-overhaul.test.js && node test/webadmin.test.js && node test/bot-security.test.js && node test/bot-features.test.js && node test/humanchat.test.js && node test/anticall.test.js && node test/phase2-group-db.test.js && node test/norepeat.test.js && node test/phase7-8-10.test.js && node test/abdulapi-integration.test.js && node test/donate.test.js && node test/phase9-verify.test.js && node test/botcustom-sync.test.js && npm run test:commands && npm run test:v8 && node test/repairs.cjs && node test/imports.cjs && npm run test:source",
+    "test": "npm run test:telegram && node test/media-size.cjs && npm run test:providers && npm run test:private-downloaders && npm run test:video-search && node test/v9.cjs && node test/mode.test.js && node test/security-overhaul.test.js && node test/webadmin.test.js && node test/bot-security.test.js && node test/bot-features.test.js && node test/humanchat.test.js && node test/anticall.test.js && node test/phase2-group-db.test.js && node test/norepeat.test.js && node test/phase7-8-10.test.js && node test/abdulapi-integration.test.js && node test/donate.test.js && node test/phase9-verify.test.js && node test/botcustom-sync.test.js && npm run test:commands && npm run test:v8 && node test/repairs.cjs && node test/imports.cjs && npm run test:source",
     "test:commands": "node test/command-runtime.test.js",
     "commands": "node test/command-runtime.test.js --write-index",
     "test:v8": "node test/v8.test.cjs",
@@ -18,7 +18,8 @@
     "test:browser": "node test/browser.mjs",
     "test:providers": "node --test test/astra-providers.test.cjs",
     "test:private-downloaders": "node --test test/private-downloader.test.cjs",
-    "test:video-search": "node --test test/video-search-command.test.cjs"
+    "test:video-search": "node --test test/video-search-command.test.cjs",
+    "test:telegram": "node --test test/telegram.test.cjs"
   },
   "engines": {
     "node": "^22.17.0 || ^24.0.0 || >=26.0.0"
@@ -97,6 +98,7 @@
     "similarity": "^1.2.1",
     "socks-proxy-agent": "^8.0.2",
     "syntax-error": "^1.4.0",
+    "telegram": "2.26.22",
     "tesseract.js": "^5.1.1",
     "tough-cookie": "^5.1.2",
     "translate": "^3.1.0",

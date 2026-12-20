@@ -87,6 +87,19 @@ function reqMock({ method = 'GET', url = '/admin/api/me', headers = {}, body = '
   assert.ok(pulse.json.plans.active >= 0 && pulse.json.health.disabled >= 0 && pulse.json.rss > 0)
   assert.ok(cookie.startsWith('abdul_admin_sid='))
 
+  const telegram = '/admin/api/telegram'
+  assert.equal((await reqMock({url:telegram})).status,401)
+  const device = await reqMock({url:telegram, headers:{cookie}})
+  assert.equal(device.status,200)
+  assert.equal((await reqMock({url:telegram,headers:{cookie,host:'example.org'}})).status,403)
+  assert.equal((await reqMock({url:telegram,headers:{cookie,host:'example.org','x-forwarded-proto':'https'}})).status,200)
+  assert.equal(device.headers['Cache-Control'],'no-store')
+  const link = {url:telegram, method:'POST', body:JSON.stringify({action:'link',confirmPassword:'bad'})}
+  assert.equal((await reqMock({...link,headers:{cookie}})).status,403)
+  const denied = await reqMock({...link,headers:{cookie,'x-csrf-token':login.json.csrf}})
+  assert.equal(denied.status,403)
+  assert.match(denied.json.error,/password/i)
+
   const uploadSong = songBase64=>reqMock({
     method:'POST',url:'/admin/api/branding',
     headers:{cookie,'content-type':'application/json','x-csrf-token':login.json.csrf},

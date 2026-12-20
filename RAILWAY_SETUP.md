@@ -30,14 +30,28 @@ Telegram optional hai. WhatsApp ki existing pairing aur session ko waise hi rehn
 
 Apne bheje hue commands hi chalte hain. Jis chat mein command likhein ge, jawab bhi wahin aapke account se jayega. Private kaam ke liye Saved Messages use karein. Forwarded messages aur channel posts ignore hote hain. WhatsApp aur Telegram ke darmiyan messages forward nahi hote.
 
-| Category | Commands |
-| --- | --- |
-| ASTRA | .menu, .ping, .runtime, .time, .id |
-| Media | .yts, .ytmp3, .ytmp4, .ig, .fb, .tiktok |
-| AI | .ai, .translate, .summary, .rewrite, .code, .quiz |
-| Tools | .weather, .qr, .slugify, .sortwords, .uniqwords, .b64enc, .b64dec |
-| Maths | .calc, .percent, .sqrt, .factorial, .gcd, .lcm, .pahara |
+[Telegram ki poori command list](TELEGRAM_COMMANDS.txt) mein 28 categories hain. Har command ka ek main naam hai. Uske doosre naam dekhne ke liye `.help` ke saath command likhein.
 
-Slash commands bhi chalte hain. `.play` se audio aur `.video` se video mil sakti hai. Downloads ke liye permitted public media aur working providers chahiye. AI commands ke liye `KYZZ_API_KEY` ya `AQUA_API_KEY` configure karein. AI prompts, weather searches aur media links related providers ko jaate hain. Panel mein **Branding** se upload kiya hua enabled MP3 Telegram menu ke baad bhi jayega.
+| Command | Kaam |
+| --- | --- |
+| .menu | Naam wala banner, category list aur enabled menu MP3 |
+| .menu audio | Sirf audio commands |
+| .allmenu | Tamam categories ki ek UTF-8 text file |
+| .searchcmd font | Naam aur aliases se command dhoondein |
+| .help sticker | Sticker ka tareeqa aur aliases |
+| .save | Kisi text message par reply karein. Copy Saved Messages mein jayegi |
+| .remind 15m Call Ali | Telegram ke Saved Messages mein reminder schedule karein. Minutes, hours aur days ke liye m, h, d likhein |
+| .poll Chai ya coffee? \| Chai \| Coffee | Isi chat mein anonymous poll banayein |
+| .textfile, .pdf, .img2pdf, .fileinfo | Text, photo ya file ko reply karein |
+| .resize 800, .gray, .sticker | Photo par reply karein |
+| .bass, .tomp3, .vframe 0 | Audio ya video par reply karein |
+| .cleanlink, .worldclock, .ocr | Tracking parameters hatayein, time zones dekhein, photo se English text parhein |
+| .dl, .ytinfo, .yts | Supported public media link download karein ya YouTube par info aur search dekhein |
+
+Telegram par media editing ke liye photo 15 MiB aur audio ya video 60 MiB tak rakhein. Agar MD_MEDIA_MB kam hai to chhoti limit lagegi. Ye editing ki limits hain. App commands HTML file bhejti hain. Quiz aur game commands ke liye bhi apna Telegram account use karein. Kuch purane plugins ke replies Indonesian ya English mein hain.
+
+WhatsApp pairing, view-once, status, group moderation, owner controls aur premium plugins Telegram mein shamil nahi kiye. AI, web search aur media providers ko alag API keys ya network ki zaroorat ho sakti hai. Private text external services ko na bhejein. Kuch commands ASTRA ke game credits use karti hain. `.buylimit` se in-game balance ke zariye limit le sakte hain.
+
+Slash commands bhi chalte hain. `.play` se audio aur `.video` se video mil sakti hai. Downloads ke liye permitted public media aur working providers chahiye. Base .ai ke liye `KYZZ_API_KEY` ya `AQUA_API_KEY` configure karein. AI prompts, weather searches aur media links related providers ko jaate hain. Panel mein **Branding** se upload kiya hua enabled MP3 Telegram menu ke baad bhi jayega.
 
 **Unlink** Telegram ka session remove karta hai. Agar connection offline ho, Telegram app mein **Settings → Devices** se ASTRA device terminate karein. Encrypted session volume par `.astra-private/telegram.session` mein rehta hai aur regular database backup mein shamil nahi hai.

@@ -5,12 +5,17 @@ const fs = require('node:fs')
 const path = require('node:path')
 const { setTimeout: sleep } = require('node:timers/promises')
 const dir = fs.mkdtempSync(path.join(require('node:os').tmpdir(), 'astra-telegram-'))
+const cwd = process.cwd()
+process.chdir(dir)
 process.env.DATA_DIR = dir
 process.env.OWNER_NUMBER = '923000000000'
 process.env.HM_SECRET = require('node:crypto').randomBytes(32).toString('hex')
 process.env.TELEGRAM_API_ID = '12345'
 process.env.TELEGRAM_API_HASH = 'a'.repeat(32)
-after(() => fs.rmSync(dir, { recursive: true, force: true }))
+after(() => process.once('exit', () => {
+  process.chdir(cwd)
+  fs.rmSync(dir, { recursive:true, force:true })
+}))
 
 const { createDevice } = require('../lib/telegram/device')
 const { handler, commands } = require('../lib/telegram/commands')
@@ -131,7 +136,8 @@ test('real GramJS event, personalized menu image and uploaded song in order', as
   assert.equal(sent[0].file.buffer[0], 255)
   assert.match(sent[0].caption, /Ali Khan/)
   assert.equal(commands.length, new Set(commands).size)
-  for (const cmd of commands) assert.ok(sent[0].caption.includes('.'+cmd))
+  const { groups } = require('../lib/telegram/catalog')
+  for (const title of Object.keys(groups)) assert.ok(sent[0].caption.includes('.menu ' + title.toLowerCase()))
   assert.ok(sent[0].caption.length <= 1024)
   assert.equal(sent[1].file.name, 'menu.mp3')
   assert.equal(sent[1].file.buffer.toString(), 'sample')
@@ -202,4 +208,118 @@ test('Pairing tab keeps WhatsApp actions and drives Telegram QR and password con
     assert.equal(find('#mPw').value, '')
     assert.equal(find('#telegramDevice img'), null)
   } finally { w.close() }
+})
+
+function simulator() {
+  const log = []
+  const receive = handler({
+    async sendMessage(peer, data) { log.push({peer,...data}) },
+    async sendFile(peer, data) { log.push({peer,...data}) }
+  },me,()=>true)
+  let id=0
+  return async (body, attrs={}) => {
+    log.length=0
+    await receive({message:{message:body,id:++id,out:true,chatId:123,senderId:123,...attrs}})
+    return [...log]
+  }
+}
+
+test('category menu, complete document, aliases and help cover every registered command', async () => {
+  const call=simulator()
+  const c=require('../lib/telegram/catalog')
+  assert.ok(c.commands.length>1500)
+  assert.equal(c.commands.length,new Set(c.commands).size)
+  for (const [name,target] of c.aliases) {
+    assert.equal(c.resolve(name)?.name,target,name)
+    assert.equal(c.commands.includes(name),false,name)
+  }
+  for (const n of ['eval','ban','vv','rvo','antidelete','pair','autoview','claimowner','kick','restart','setmoviesite','dns','delete','shell','owner','addowner','join','broadcast','getsession']) {
+    assert.equal(c.resolve(n),undefined,n)
+  }
+  const [doc]=await call('.allmenu')
+  assert.equal(doc.file.name,'ASTRA-Telegram.txt')
+  const list=doc.file.buffer.toString()
+  assert.equal(list,fs.readFileSync(path.resolve(__dirname,'../TELEGRAM_COMMANDS.txt'),'utf8').trimEnd())
+  for (const n of commands) {
+    assert.ok(list.includes('.'+n),n)
+    assert.equal(c.resolve(n)?.name,n)
+    assert.ok(c.describe(n).startsWith('.'+n),n)
+  }
+  assert.match((await call('/menu audio'))[0].message,/\.bass/)
+  assert.match((await call('.searchcmd font'))[0].message,/font/)
+  assert.match((await call('.help sticker'))[0].message,/sticker/i)
+})
+
+test('cross-platform text, fonts, conversions, mixed engines and HTML documents',async () => {
+  const call=simulator()
+  const marker={}
+  global.conn=global.mainSock=global.sock=marker
+  try {
+    for(const [query,expected] of [
+      ['.unique One, ONE, two',/One, two/], ['.casing snake HelloWorld',/hello_world/],
+      ['.fontdouble CHNPQRZ',/ℂℍℕℙℚℝℤ/], ['.hitungstok 100 10 3',/10\.0/],
+      ['.km2mi 10',/6\.2137/], ['.pkquiz',/PAKISTAN/i], ['.hsr-karakter',/Honkai|Seele/i],
+      ['.gemini',/gemini/i], ['.gcd 48 18',/6/], ['.shop',/potion/i], ['.blur',/tasveer/]
+    ]) {
+      const res=await call(query)
+      assert.match(res.map(x=>x.message).join('\n'),expected,query)
+    }
+    assert.equal(global.mainSock,marker)
+    assert.equal(global.conn,marker)
+    assert.equal(global.sock,marker)
+    assert.match((await call('.calchtml'))[0].file.name,/html$/)
+  } finally { delete global.mainSock; delete global.sock; delete global.conn }
+})
+
+test('Telegram reminder and bookmarks go to self, poll uses a serializable Telegram payload',async () => {
+  const call=simulator()
+  const fromGroup={chatId:-65,getInputChat:async()=>'group'}
+  const [scheduled,confirmation]=await call('.remind 15m call mom',fromGroup)
+  assert.equal(scheduled.peer,'me')
+  assert.ok(Math.abs(scheduled.schedule-Date.now()/1000-900)<3)
+  assert.equal(confirmation.peer,'group')
+  assert.equal((await call('.remind 0m invalid'))[0].schedule,undefined)
+  const [saved]=await call('.save',{ ...fromGroup,replyTo:{replyToMsgId:5},getReplyMessage:async()=>({message:'meeting',chatId:-65}) })
+  assert.match(saved.message,/meeting/)
+  assert.equal(saved.peer,'me')
+  const [sent]=await call('.poll Plan? | Park | Cafe',fromGroup)
+  assert.equal(sent.peer,'group')
+  assert.ok(sent.file instanceof Api.InputMediaPoll)
+  assert.ok(sent.file.getBytes().length>0)
+  assert.equal(sent.file.poll.answers.length,2)
+  assert.equal((await call('.cleanlink https://example.org/?foo=1&utm_source=test'))[0].message,'https://example.org/?foo=1')
+  assert.equal((await call('.textfile سلام'))[0].file.buffer.toString(),'سلام')
+  assert.equal((await call('.pdf This is a test'))[0].file.buffer.subarray(0,4).toString(),'%PDF')
+})
+
+test('caption and reply edits use actual image, audio and video buffers, bounded to this chat',async () => {
+  const call=simulator()
+  const sharp=require('sharp')
+  const image=await sharp({create:{width:100,height:80,channels:3,background:'#ff0000'}}).png().toBuffer()
+  let downloads=0
+  const src=(data,mimeType)=>({chatId:123,file:{size:data.length,mimeType},downloadMedia:async()=>{ downloads++;return data }})
+  const quoted=data=>({replyTo:{replyToMsgId:5},getReplyMessage:async()=>data})
+  const photo=src(image,'image/png')
+  const [info]=await call('.fileinfo',quoted(photo))
+  assert.match(info.message,/image\/png/)
+  assert.equal(downloads,0)
+  for (const other of [{noforwards:true},{media:{ttlSeconds:15}},{chatId:900},{file:{size:80*1024*1024,mimeType:'image/png'}}]) {
+    await call('.gray',quoted({...photo,...other}))
+  }
+  assert.equal(downloads,0)
+  const [edited]=await call('.gray',quoted(photo))
+  const rgb=await sharp(edited.file.buffer).raw().toBuffer()
+  assert.ok(Math.abs(rgb[0]-rgb[1])<3)
+  const [resized]=await call('.resize 64x64',photo)
+  assert.equal((await sharp(resized.file.buffer).metadata()).width,64)
+  const [pdf]=await call('.img2pdf',quoted(photo))
+  assert.equal(pdf.file.buffer.subarray(0,4).toString(),'%PDF')
+  const exec=require('node:child_process').execFileSync
+  const audio=exec('ffmpeg',['-v','error','-f','lavfi','-i','sine=frequency=440:duration=1','-f','mp3','pipe:1'])
+  const [bass]=await call('.bass',quoted(src(audio,'audio/mpeg')))
+  assert.ok(bass.file?.buffer?.length>500,bass.message)
+  const video=exec('ffmpeg',['-v','error','-f','lavfi','-i','color=blue:size=96x64:duration=1','-c:v','libx264','-movflags','frag_keyframe+empty_moov','-f','mp4','pipe:1'])
+  const [frame]=await call('.vframe 0',quoted(src(video,'video/mp4')))
+  assert.ok(frame.file?.buffer?.length,frame.message)
+  assert.equal((await sharp(frame.file.buffer).metadata()).height,64)
 })

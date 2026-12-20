@@ -113,7 +113,7 @@ test('Pairing tab keeps WhatsApp actions and opens the one-time bot link', async
   let paired=false
   w.fetch=async (url,options)=>{
     if(!url.endsWith('/telegram'))return {status:200,json:async()=>({ok:true,csrf:'test'})}
-    const result={ok:true,state:'online',name:'AstraBot',chat:paired?'123':undefined}
+    const result={ok:true,state:'online',name:'AstraBot',secretary:'Reply permission',chat:paired?'123':undefined}
     if(options.body){
       assert.equal(options.headers['x-csrf-token'],'test')
       const data=JSON.parse(options.body)
@@ -141,6 +141,7 @@ test('Pairing tab keeps WhatsApp actions and opens the one-time bot link', async
     await waitFor(()=>find('[data-tg="unlink"]'))
     assert.equal(find('#telegramDevice a'),null)
     assert.match(find('#telegramDevice').textContent,/Chat ID 123/)
+    assert.match(find('#telegramDevice').textContent,/Secretary Mode.*Reply permission/)
   } finally { w.close() }
 })
 
@@ -258,7 +259,7 @@ test('caption and reply edits use actual image, audio and video buffers, bounded
   assert.equal((await sharp(frame.file.buffer).metadata()).height,64)
 })
 
-function harness(t, env={}, filename='bot.json', botId=456) {
+function harness(t, env={}, filename='bot.json', botId=456, lookup=async()=>({})) {
   const calls=[]
   let next, id=0, time=Date.now()
   const file=path.join(dir,filename)
@@ -271,9 +272,10 @@ function harness(t, env={}, filename='bot.json', botId=456) {
       const ok=result=>({json:async()=>({ok:true,result})})
       if(command==='getMe')return ok({id:botId,is_bot:true,username:'AstraBot'})
       if(command==='getUpdates')return new Promise(resolve=>{
-        assert.deepEqual(args.allowed_updates,['message'])
+        assert.deepEqual(args.allowed_updates,['message','business_connection','business_message','edited_business_message','deleted_business_messages'])
         next=updates=>{next=null;resolve(ok(updates))}
       })
+      if(command==='getBusinessConnection')return ok(await lookup(args.business_connection_id))
       calls.push({command,args})
       return ok({})
     })
@@ -286,7 +288,12 @@ function harness(t, env={}, filename='bot.json', botId=456) {
       from:{id:from,first_name:'Ali'},...extra}}])
     await waitFor(()=>next)
   }
-  return {bot,calls,file,send,advance:ms=>{time+=ms}}
+  async function push(...events) {
+    await waitFor(()=>next)
+    next(events.map(event=>({update_id:++id,...event})))
+    await waitFor(()=>next)
+  }
+  return {bot,calls,file,send,push,advance:ms=>{time+=ms}}
 }
 
 test('token-only pairing requires valid private Start, expires, binds owner, restores and revokes',async t=>{
@@ -378,4 +385,120 @@ test('Bot API attachment download, multipart uploads, reply metadata and poll',a
   assert.equal(JSON.parse(calls[0][1].get('reply_parameters')).message_id,5)
   await api.sendPoll('22','Test',['A','B'])
   assert.deepEqual(JSON.parse(calls[4][1]).options,[{text:'A'},{text:'B'}])
+})
+
+const linked = { id:'biz-987', user:{id:123}, user_chat_id:123, is_enabled:true, rights:{can_reply:true} }
+const business = (message_id,text,extra={}) => ({business_message:{
+  message_id, text, chat:{type:'private',id:987}, from:{id:123,first_name:'Ali'},
+  business_connection_id:linked.id,...extra
+}})
+
+test('Secretary authorizes only the paired owner and routes commands to the original business chat',async t=>{
+  const h=harness(t,{},'owner.json',456,async()=>linked)
+  await h.push({business_connection:linked},business(1,'.ping'))
+  assert.equal(h.calls.length,0)
+  const invite=h.bot.action('admin','link')
+  await h.send('/start '+new URL(invite.url).searchParams.get('start'))
+  h.calls.length=0
+  await h.push({business_connection:{...linked,user:{id:456}}})
+  assert.doesNotMatch(h.bot.status().secretary,/^Connected/)
+  await h.push({business_connection:linked})
+  assert.match(h.bot.status().secretary,/^Connected/)
+  assert.doesNotMatch(JSON.stringify(h.bot.status()),/biz-987/)
+  await h.send('/secretary')
+  assert.match(h.calls.pop().args.text,/Connected/)
+  for(const other of [{from:{id:987}}, {from:{id:123,is_bot:true}}, {sender_business_bot:{id:456}},
+    {is_from_offline:true},{forward_origin:{}},{sender_chat:{}},{via_bot:{}},{has_protected_content:true},
+    {chat:{type:'group',id:-42}},{chat:{type:'private',id:123}}]){
+    await h.push(business(7,'.ping',other))
+  }
+  await h.send('/ping',123,123,{business_connection_id:linked.id})
+  assert.equal(h.calls.length,0)
+  await h.push(business(8,'.ping'),business(8,'.ping'))
+  assert.equal(h.calls.length,1)
+  assert.equal(h.calls[0].args.chat_id,'987')
+  assert.equal(h.calls[0].args.reply_parameters.message_id,8)
+  assert.match(h.calls[0].args.text,/Pong/)
+  await h.push(business(9,'/poll Lunch? | Yes | No'))
+  await h.push(business(10,'/textfile testing'))
+  await waitFor(()=>h.calls.length===3)
+  assert.equal(h.calls[1].command,'sendPoll')
+  assert.equal(h.calls[2].command,'sendDocument')
+  for(const {args} of h.calls){
+    assert.equal(args instanceof FormData ? args.get('business_connection_id') : args.business_connection_id,linked.id)
+  }
+  await h.push(business(11,'.save test-note'))
+  const saved=h.calls.find(c=>c.args.text?.includes('test-note'))
+  assert.equal(saved.args.chat_id,'123')
+  assert.equal(saved.args.business_connection_id,undefined)
+  await h.push(business(12,'.remind 1m private-task'))
+  h.advance(61000)
+  await h.bot.flush()
+  assert.equal(h.calls.at(-1).args.chat_id,'123')
+  assert.match(h.calls.at(-1).args.text,/private-task/)
+  assert.doesNotMatch(fs.readFileSync(h.file,'utf8'),/test-note|private-task|Lunch/)
+  h.calls.length=0
+  await h.push({business_connection:{...linked,rights:{}}},business(13,'.ping'))
+  assert.match(h.bot.status().secretary,/Reply permission/)
+  await h.push({business_connection:{...linked,is_enabled:false}},business(14,'.ping'))
+  assert.equal(h.calls.length,0)
+  assert.match(h.bot.status().secretary,/Disconnected/)
+  assert.doesNotMatch(fs.readFileSync(h.file,'utf8'),/biz-987/)
+  await h.push({business_connection:linked})
+  assert.ok(h.bot.action('admin','unlink'))
+  await h.push(business(15,'.ping'))
+  assert.equal(h.calls.length,0)
+})
+
+test('Secretary verifies unknown and restored connections and ignores other accounts',async t=>{
+  const lookups=[]
+  const lookup=async id=>{lookups.push(id);return id===linked.id ? linked : {...linked,id,user:{id:777}}}
+  const create=()=>harness(t,{TELEGRAM_CHAT_ID:'123'},'restore-secretary.json',456,lookup)
+  const first=create()
+  await first.push(business(30,'.ping',{business_connection_id:'other'}))
+  assert.equal(first.calls.length,0)
+  await first.push(business(31,'.ping'))
+  assert.equal(first.calls.length,1)
+  first.bot.stop()
+  const restored=create()
+  await waitFor(()=>restored.bot.status().secretary?.startsWith('Connected'))
+  assert.deepEqual(lookups,['other',linked.id,linked.id])
+  await restored.push(business(32,'.ping',{chat:{id:999,type:'private'}}))
+  assert.equal(restored.calls[0].args.chat_id,'999')
+  await restored.send('.ping')
+  assert.equal(restored.calls[1].args.business_connection_id,undefined)
+  const group=harness(t,{TELEGRAM_CHAT_ID:'-100111',TELEGRAM_OWNER_ID:'123'},'group-secretary.json')
+  await group.push({business_connection:linked},business(33,'.ping'))
+  assert.equal(group.calls.length,0)
+})
+
+test('Secretary cancels pending commands on edit, delete or disconnect, including a late lookup',async t=>{
+  let finish
+  const h=harness(t,{TELEGRAM_CHAT_ID:'123'},'cancel-secretary.json',456,()=>new Promise(resolve=>{finish=resolve}))
+  await h.push(business(41,'.ping'))
+  await h.push({business_connection:{...linked,is_enabled:false}})
+  finish(linked)
+  await sleep(20)
+  assert.match(h.bot.status().secretary,/Disconnected/)
+  await h.push({business_connection:linked},business(42,'.textfile first'),
+    {edited_business_message:business(42,'.ping').business_message},
+    business(43,'.textfile second'),{deleted_business_messages:{business_connection_id:linked.id,chat:{id:987},message_ids:[43]}})
+  assert.equal(h.calls.length,0)
+  await h.push(business(44,'.textfile third'),{business_connection:{...linked,rights:{}}})
+  assert.equal(h.calls.length,0)
+})
+
+test('Secretary file fallback never drops connection ID or changes peer',async()=>{
+  const results=[]
+  const api=createApi('fake',new AbortController().signal,async(url,params)=>{
+    results.push(params.body.get('business_connection_id'))
+    return Response.json(url.endsWith('/sendPhoto')?{ok:false,error_code:400}:{ok:true,result:{}})
+  })
+  let active=true
+  const client=api.forBusiness(linked.id,'987',()=>active)
+  await client.sendFile('987',{file:{name:'pic.jpg',buffer:Buffer.from('test')}})
+  await assert.rejects(client.sendMessage('876',{message:'wrong peer'}))
+  active=false
+  await assert.rejects(client.sendMessage('987',{message:'no permission'}))
+  assert.deepEqual(results,[linked.id,linked.id])
 })

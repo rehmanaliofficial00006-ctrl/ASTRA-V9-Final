@@ -18,7 +18,7 @@ The shared downloader and yt-dlp accept up to 1,024 MiB. Large audio and video f
 
 ## WhatsApp aur Telegram ek saath
 
-WhatsApp ki pairing waise hi rahegi. Telegram par ASTRA apne bot username se jawab dega. Personal account login, phone code, QR, API ID aur API Hash ki zaroorat nahi hai.
+WhatsApp ki pairing waise hi rahegi. Bot ki chat mein ASTRA apne bot username se jawab deta hai. Secretary Mode mein aapki selected private chats mein aapke account se reply aata hai. Personal account login, phone code, QR, API ID aur API Hash ki zaroorat nahi hai.
 
 ### Private Telegram bot
 
@@ -27,11 +27,23 @@ WhatsApp ki pairing waise hi rahegi. Telegram par ASTRA apne bot username se jaw
 3. Apne private HTTPS panel mein **/admin → Pairing → Pair Telegram bot** select karein. Admin password confirm karein aur **Open Telegram bot** dabayein. Telegram mein **Start** dabayein. Private link sirf ek dafa 3 minutes ke andar use karein. Link share na karein. Naya link banane ya admin logout karne se pehla link expire ho jata hai.
 4. Confirmation mein Chat ID milegi. Usi private bot chat mein `/ping`, `/menu` aur `/chatid` test karein. Doosre users ko commands ka access nahi milega. **Unlink chat** se access aur pending reminders remove honge. Bot ko band karne ke liye token variable remove karke redeploy karein.
 
+### Secretary Mode • apna Telegram account connect karein
+
+1. Upar wali private bot pairing apne hi Telegram account se poori karein. Agar pehle se paired hain to dobara pairing ki zaroorat nahi. Personal account ke liye group ki manual configuration hata kar private bot chat pair karein. Naya Railway variable, API ID, API Hash ya phone login nahi chahiye.
+2. [@BotFather](https://t.me/BotFather) mein isi bot ki settings khol kar **Secretary Mode** on karein. Phir apne Telegram mein **Settings → Chat Automation** se usi bot ka username select karein. Sirf zaroori private chats ko access aur **Reply** permission dein. ASTRA ko delete, profile edit ya payment permissions ki zaroorat nahi.
+3. Private bot chat mein `/secretary` ya admin panel mein **Pairing → Refresh** se status check karein. Agar pehle se connected the to pehli eligible command par ASTRA connection verify karega.
+4. Aisi selected personal chat mein jahan doosre shakhs ka pichhle 24 ghanton mein message aaya ho, khud `.ping`, `.menu` ya `.calc 2+3` bhejein. **Doosra shakhs aapki command aur aapke naam se aane wala reply dono dekh sakta hai.** Telegram reply window enforce karta hai. Window band ho to private bot chat mein commands use karein.
+5. Telegram se access hatane ke liye **Settings → Chat Automation** mein bot disconnect karein. ASTRA panel ka **Unlink chat** local pairing aur pending reminders hatata hai. Telegram ki permissions alag se remove karein.
+
+ASTRA sirf paired owner ke bheje hue naye commands chalata hai. Doosre logon ke messages, forwarded commands, automatic replies aur edits se nayi command nahi chalegi. Telegram bot ko selected chats ke message updates bhejta hai. Connection ki ID private volume par rehti hai. `.save` aur `.remind` ka result aapki private bot chat mein aata hai. AI, search, downloads aur kuch doosre commands external providers ko input bhej sakte hain. Private chat ka text ya media aise commands ko tabhi dein jab aap usay un providers se share karna chahte hon.
+
+[Telegram Chat Automation](https://telegram.org/blog/ai-bot-revolution-11-new-features#chat-automation-in-profiles) · [Secretary Mode aur reply permissions](https://core.telegram.org/bots/features#business-bots)
+
 ### Manual Chat ID aur groups
 
 - Private chat ki numeric ID pata ho to `TELEGRAM_CHAT_ID` mein set karke redeploy karein aur bot ko **Start** karein. Admin link optional hai.
 - Group ke liye bot ko group mein add karein. `TELEGRAM_CHAT_ID` mein group ki poori negative ID aur `TELEGRAM_OWNER_ID` mein apni positive Telegram user ID set karein. Private bot chat ki `/chatid` aapki user ID hai. Dono set karke redeploy karein. Sirf us group mein aapke commands chalenge. Privacy mode mein `/ping@YourBotUsername` ya `/menu@YourBotUsername` use karein. Group mein dots wale messages bot ko shayad na milein.
-- Ek waqt mein ek selected chat. Manual settings se automatic pairing override hoti hai. Invalid IDs se commands band rehti hain. Forwarded commands, bot messages aur channel posts ignore hote hain.
+- Normal bot commands ke liye ek waqt mein ek selected chat. Secretary Mode ki private chats Telegram mein alag se select hoti hain. Manual settings se automatic pairing override hoti hai. Invalid IDs se commands band rehti hain. Forwarded commands, bot messages aur channel posts ignore hote hain.
 - Bot long polling use karta hai. Agar 409 conflict aaye to is token ka doosra poller ya webhook check karein. ASTRA existing webhook delete nahi karta.
 - Purane personal Telegram setup se migrate karte waqt purane API variables hata dein. Agar pehle personal account linked tha to Telegram **Settings → Devices** se purana ASTRA session terminate karein. Naya code purana session load nahi karta. Bot ki pairing aur reminders volume par `.astra-private/telegram-bot.json` mein rehte hain.
 
@@ -47,7 +59,7 @@ WhatsApp ki pairing waise hi rahegi. Telegram par ASTRA apne bot username se jaw
 | .searchcmd font | Naam aur aliases se command dhoondein |
 | .help sticker | Sticker ka tareeqa aur aliases |
 | .save | Kisi text message par reply karein. Copy private bot chat mein jayegi. Pehle wahan Start dabayein |
-| .remind 15m Call Ali | Isi chat mein reminder schedule karein. Minutes, hours aur days ke liye m, h, d likhein |
+| .remind 15m Call Ali | Normal bot chat mein wahin reminder milega. Secretary Mode mein private bot chat mein milega. Minutes, hours aur days ke liye m, h, d likhein |
 | .poll Chai ya coffee? \| Chai \| Coffee | Isi chat mein anonymous poll banayein |
 | .textfile, .pdf, .img2pdf, .fileinfo | Text, photo ya file ko reply karein |
 | .resize 800, .gray, .sticker | Photo par reply karein |
